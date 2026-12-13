@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# PEx .gitignore — keep the repository to source, tests, docs and small examples.
+# Engineering data (meshes, solver runs, model checkpoints) stays local.
+# ---------------------------------------------------------------------------
+
+# Python / tooling
+.venv/
+.venv.*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.runtime/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+*.swp
+
+# Machine-specific configuration (copy the *.example files instead)
+.env.local
+config/local_paths.env
+config/pie.local.toml
+config/path-aliases.json
+
+# Local history, backups and generated platform output
+archive/
+.pie_backups/
+*.bak
+*.bak_*
+*.backup
+*.pre_*
+*.pre-*
+/runs/
+/logs/
+/reports/
+/workspaces/*
+!/workspaces/README.md
+results/raw/
+
+# Your engineering projects live here locally; only the README is shared.
+/projects/*
+!/projects/README.md
+
+# Large reference data: the Data Centre v6 case (~15 GB of meshes and runs)
+/examples/data-centre-v6/
+# Generated meshes in the ventilation demo (rebuild with `pex mesh` / Gmsh)
+/examples/ventilation-study/mesh/*.msh
+/examples/ventilation-study/mesh/diagnostics/
+# Generated reports in the demo record absolute paths from the machine that ran them
+/examples/ventilation-study/mesh/domain-topology-report.json
+/examples/ventilation-study/mesh/mesh-inspection.json
+/examples/ventilation-study/reports/
+/examples/**/*.bak
+
+# Separate research project (physics-guided diffusion; GPLv3, 2.4 GB checkpoints)
+/research/
+
+# Stray Gmsh view dumps
+*.pos

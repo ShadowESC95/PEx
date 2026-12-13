@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<rect width="100%" height="100%" fill="#0c1421"/>
+<text x="34" y="38" fill="#e5edf7" font-family="sans-serif" font-size="22">Ventilation Engineering Study — plan preview</text>
+<text x="34" y="62" fill="#94a6bb" font-family="sans-serif" font-size="12">XY projection · SI units · schematic only, not CAD geometry or a mesh</text>
+<line x1="85.00" y1="70" x2="85.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="136.67" y1="70" x2="136.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="188.33" y1="70" x2="188.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="240.00" y1="70" x2="240.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="291.67" y1="70" x2="291.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="343.33" y1="70" x2="343.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="395.00" y1="70" x2="395.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="446.67" y1="70" x2="446.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="498.33" y1="70" x2="498.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="550.00" y1="70" x2="550.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="601.67" y1="70" x2="601.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="653.33" y1="70" x2="653.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="705.00" y1="70" x2="705.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="756.67" y1="70" x2="756.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="808.33" y1="70" x2="808.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="860.00" y1="70" x2="860.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="911.67" y1="70" x2="911.67" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="963.33" y1="70" x2="963.33" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="1015.00" y1="70" x2="1015.00" y2="710" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="690.00" x2="1050" y2="690.00" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="638.33" x2="1050" y2="638.33" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="586.67" x2="1050" y2="586.67" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="535.00" x2="1050" y2="535.00" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="483.33" x2="1050" y2="483.33" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="431.67" x2="1050" y2="431.67" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="380.00" x2="1050" y2="380.00" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="328.33" x2="1050" y2="328.33" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="276.67" x2="1050" y2="276.67" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="225.00" x2="1050" y2="225.00" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="173.33" x2="1050" y2="173.33" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="121.67" x2="1050" y2="121.67" stroke="#1c2a3c" stroke-width="1"/>
+<line x1="50" y1="70.00" x2="1050" y2="70.00" stroke="#1c2a3c" stroke-width="1"/>
+<rect x="85.00" y="70.00" width="930.00" height="620.00" fill="#5c8c72" fill-opacity="0.24" stroke="#5c8c72" stroke-width="2"/>
+<text x="91.00" y="88.00" fill="#e5edf7" font-family="sans-serif" font-size="12">Computational envelope</text>
+<text x="970" y="736" fill="#94a6bb" font-family="sans-serif" font-size="12">Scale: 51.7 px/m</text>
+</svg>

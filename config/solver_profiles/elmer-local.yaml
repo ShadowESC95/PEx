@@ -1,0 +1,8 @@
+profile_id: elmer-local
+solver: elmer
+version: detect-at-runtime
+solver_executable: ElmerSolver
+mesh_converter: ElmerGrid
+execution:
+  mode: local
+  mpi_launcher: mpirun

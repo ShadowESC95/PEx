@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "adapter_id": "openfoam-foundation14",
+  "description": "Reviewed explicit mapping for the bundled rectangular duct blockMeshDict.",
+  "boundary_bindings": {
+    "boundary-inlet": "inlet",
+    "boundary-outlet": "outlet",
+    "boundary-walls": "walls"
+  },
+  "review_required": true
+}

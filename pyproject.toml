@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pex-engineering-platform"
+version = "0.6.2"
+description = "PEx — Physics/Engineering Computer-Aided platform"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "ShadowESC95" }]
+dependencies = [
+  "pydantic>=2.7",
+  "PyYAML>=6.0",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+ui = ["PySide6>=6.7"]
+api = ["fastapi>=0.111", "uvicorn>=0.30"]
+dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.10", "jsonschema>=4.22"]
+
+[project.entry-points."pex.review_providers"]
+data-centre-v6-reference = "pex.projects.review_plugins.datacentre_v6:review_data_centre_v6"
+
+[project.scripts]
+pex = "pex.cli.main:app"
+
+pie = "pex.cli.main:app"  # temporary compatibility alias
+
+[project.gui-scripts]
+pex-gui = "pex.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pex*"]
+exclude = ["pex.legacy_phases*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+faulthandler_timeout = 180

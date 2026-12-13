@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "plan_id": "1ee0ade7-5533-4031-b68f-b2ec32bed1e2",
+  "project_model_id": "852273cf-4a95-4077-86d0-564d635d81af",
+  "container_geometry_id": "562b08e8-5c69-4ae2-bcc7-c8952ce984ef",
+  "container_region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+  "operation": "boolean_fragments",
+  "assignments": [
+    {
+      "geometry_id": "348ebbf8-fc36-43fd-9097-2ca2a68707b5",
+      "role": "porous",
+      "region_id": "81ebeb79-87fa-4fc2-8aff-dfa2dadabe46",
+      "equipment_id": "f24fc1da-8e3e-4819-8848-a05b12a05a50",
+      "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "notes": "Porous server rack. Darcy and Forchheimer coefficients require equipment calibration."
+    },
+    {
+      "geometry_id": "6365e0fc-293b-433c-8204-153d085ed5a4",
+      "role": "actuator",
+      "region_id": "84b2edf5-2693-4a55-8aa4-33c83903fb30",
+      "equipment_id": "6128767b-ce55-4e7b-ab21-cb59d6491d74",
+      "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "notes": "Fan actuator volume. Operating point and pressure-rise characteristic require manufacturer data or measurement."
+    }
+  ],
+  "created_utc": "2026-12-11T11:39:28.714153+00:00",
+  "updated_utc": "2026-12-11T11:39:41.738567+00:00",
+  "assumptions": [
+    "The container geometry is a computational envelope, not automatically a solver-ready fluid volume.",
+    "Child volumes are conformally fragmented into the container using OpenCASCADE BooleanFragments.",
+    "Named surfaces are resolved from semantic geometry bounds after fragmentation; imported CAD topology needs separate persistent topology mapping."
+  ]
+}

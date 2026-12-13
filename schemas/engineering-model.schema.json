@@ -1,0 +1,1227 @@
+{
+  "$defs": {
+    "BoundaryCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "region_id": {
+          "title": "Region Id",
+          "type": "string"
+        },
+        "geometry_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Geometry Ids",
+          "type": "array"
+        },
+        "named_selection_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Named Selection Ids",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/BoundaryKind"
+        },
+        "physics": {
+          "$ref": "#/$defs/BoundaryPhysics",
+          "default": "fluid"
+        },
+        "condition": {
+          "default": "",
+          "title": "Condition",
+          "type": "string"
+        },
+        "quantity": {
+          "default": "",
+          "title": "Quantity",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "vector_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vector3D"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "units": {
+          "default": "",
+          "title": "Units",
+          "type": "string"
+        },
+        "profile": {
+          "default": "uniform",
+          "enum": [
+            "uniform",
+            "component",
+            "tabulated",
+            "field"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "source_path": {
+          "default": "",
+          "title": "Source Path",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "region_id",
+        "kind"
+      ],
+      "title": "BoundaryCondition",
+      "type": "object"
+    },
+    "BoundaryKind": {
+      "enum": [
+        "inlet",
+        "outlet",
+        "wall",
+        "symmetry",
+        "periodic",
+        "interface",
+        "fan",
+        "porous_jump",
+        "opening"
+      ],
+      "title": "BoundaryKind",
+      "type": "string"
+    },
+    "BoundaryPhysics": {
+      "enum": [
+        "fluid",
+        "thermal",
+        "structural",
+        "electromagnetic"
+      ],
+      "title": "BoundaryPhysics",
+      "type": "string"
+    },
+    "BoxGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "rotation_deg": {
+          "$ref": "#/$defs/Rotation3D"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "shape": {
+          "const": "box",
+          "default": "box",
+          "title": "Shape",
+          "type": "string"
+        },
+        "length_m": {
+          "exclusiveMinimum": 0,
+          "title": "Length M",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0,
+          "title": "Height M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "length_m",
+        "width_m",
+        "height_m"
+      ],
+      "title": "BoxGeometry",
+      "type": "object"
+    },
+    "CurvePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "flow_rate_m3_s": {
+          "minimum": 0,
+          "title": "Flow Rate M3 S",
+          "type": "number"
+        },
+        "pressure_rise_pa": {
+          "minimum": 0,
+          "title": "Pressure Rise Pa",
+          "type": "number"
+        }
+      },
+      "required": [
+        "flow_rate_m3_s",
+        "pressure_rise_pa"
+      ],
+      "title": "CurvePoint",
+      "type": "object"
+    },
+    "CylinderGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "rotation_deg": {
+          "$ref": "#/$defs/Rotation3D"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "shape": {
+          "const": "cylinder",
+          "default": "cylinder",
+          "title": "Shape",
+          "type": "string"
+        },
+        "radius_m": {
+          "exclusiveMinimum": 0,
+          "title": "Radius M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0,
+          "title": "Height M",
+          "type": "number"
+        },
+        "axis": {
+          "default": "z",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "radius_m",
+        "height_m"
+      ],
+      "title": "CylinderGeometry",
+      "type": "object"
+    },
+    "Equipment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EquipmentKind",
+          "default": "other"
+        },
+        "geometry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry Id"
+        },
+        "quantity": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "power_w": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Power W",
+          "type": "number"
+        },
+        "thermal_power_w": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Thermal Power W",
+          "type": "number"
+        },
+        "airflow_m3_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Airflow M3 S",
+          "type": "number"
+        },
+        "pressure_rise_pa": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Pressure Rise Pa",
+          "type": "number"
+        },
+        "rotational_speed_rpm": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Rotational Speed Rpm",
+          "type": "number"
+        },
+        "efficiency": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Efficiency"
+        },
+        "fan_curve": {
+          "items": {
+            "$ref": "#/$defs/CurvePoint"
+          },
+          "title": "Fan Curve",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Equipment",
+      "type": "object"
+    },
+    "EquipmentKind": {
+      "enum": [
+        "fan",
+        "air_handling_unit",
+        "server_rack",
+        "diffuser",
+        "return_grille",
+        "duct",
+        "heat_exchanger",
+        "heat_source",
+        "pump",
+        "valve",
+        "porous_insert",
+        "other"
+      ],
+      "title": "EquipmentKind",
+      "type": "string"
+    },
+    "LocalMeshControl": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "target_geometry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Geometry Id"
+        },
+        "target_region_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Region Id"
+        },
+        "target_size_m": {
+          "exclusiveMinimum": 0,
+          "title": "Target Size M",
+          "type": "number"
+        },
+        "growth_rate": {
+          "default": 1.2,
+          "maximum": 5.0,
+          "minimum": 1.0,
+          "title": "Growth Rate",
+          "type": "number"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "target_size_m"
+      ],
+      "title": "LocalMeshControl",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/MaterialCategory",
+          "default": "user_defined"
+        },
+        "density_kg_m3": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Density Kg M3"
+        },
+        "dynamic_viscosity_pa_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dynamic Viscosity Pa S"
+        },
+        "specific_heat_j_kg_k": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specific Heat J Kg K"
+        },
+        "thermal_conductivity_w_m_k": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Conductivity W M K"
+        },
+        "reference_temperature_K": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Temperature K"
+        },
+        "source": {
+          "default": "User supplied",
+          "title": "Source",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "MaterialCategory": {
+      "enum": [
+        "fluid",
+        "solid",
+        "porous",
+        "user_defined"
+      ],
+      "title": "MaterialCategory",
+      "type": "string"
+    },
+    "MeshConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "default": "gmsh",
+          "enum": [
+            "gmsh",
+            "salome",
+            "snappyhexmesh",
+            "cfmesh",
+            "imported",
+            "solver_native"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "global_size_m": {
+          "default": 0.25,
+          "exclusiveMinimum": 0,
+          "title": "Global Size M",
+          "type": "number"
+        },
+        "minimum_size_m": {
+          "default": 0.025,
+          "exclusiveMinimum": 0,
+          "title": "Minimum Size M",
+          "type": "number"
+        },
+        "growth_rate": {
+          "default": 1.2,
+          "maximum": 5.0,
+          "minimum": 1.0,
+          "title": "Growth Rate",
+          "type": "number"
+        },
+        "boundary_layers": {
+          "default": 3,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Boundary Layers",
+          "type": "integer"
+        },
+        "first_layer_height_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 0.003,
+          "title": "First Layer Height M"
+        },
+        "target_y_plus": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Y Plus"
+        },
+        "local_controls": {
+          "items": {
+            "$ref": "#/$defs/LocalMeshControl"
+          },
+          "title": "Local Controls",
+          "type": "array"
+        },
+        "quality_targets": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Quality Targets",
+          "type": "object"
+        }
+      },
+      "title": "MeshConfiguration",
+      "type": "object"
+    },
+    "NamedSelection": {
+      "additionalProperties": false,
+      "description": "Stable semantic selection over geometry sub-entities.\n\nLabels are semantic (e.g. x_min, z_max, cap_min), not transient CAD kernel\nface numbers. A downstream CAD/meshing adapter must resolve these labels\nagainst the actual topology before creating solver patches.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "entity_dimension": {
+          "default": "surface",
+          "enum": [
+            "point",
+            "curve",
+            "surface",
+            "volume"
+          ],
+          "title": "Entity Dimension",
+          "type": "string"
+        },
+        "geometry_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Geometry Ids",
+          "type": "array"
+        },
+        "subentities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subentities",
+          "type": "array"
+        },
+        "selection_method": {
+          "default": "semantic_labels",
+          "enum": [
+            "whole_geometry",
+            "semantic_labels"
+          ],
+          "title": "Selection Method",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "NamedSelection",
+      "type": "object"
+    },
+    "PhysicsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "models": {
+          "items": {
+            "$ref": "#/$defs/PhysicsModel"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "fluid_formulation": {
+          "default": "incompressible",
+          "enum": [
+            "incompressible",
+            "compressible",
+            "low_mach"
+          ],
+          "title": "Fluid Formulation",
+          "type": "string"
+        },
+        "turbulence_model": {
+          "default": "k-omega SST",
+          "title": "Turbulence Model",
+          "type": "string"
+        },
+        "energy_equation": {
+          "default": false,
+          "title": "Energy Equation",
+          "type": "boolean"
+        },
+        "buoyancy_model": {
+          "default": "off",
+          "title": "Buoyancy Model",
+          "type": "string"
+        },
+        "radiation_model": {
+          "default": "off",
+          "title": "Radiation Model",
+          "type": "string"
+        },
+        "species": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Species",
+          "type": "array"
+        },
+        "gravity_m_s2": {
+          "$ref": "#/$defs/Vector3D"
+        },
+        "source_terms": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Source Terms",
+          "type": "array"
+        },
+        "coupling_pairs": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Coupling Pairs",
+          "type": "array"
+        },
+        "expert_equation_notes": {
+          "default": "",
+          "title": "Expert Equation Notes",
+          "type": "string"
+        }
+      },
+      "title": "PhysicsConfiguration",
+      "type": "object"
+    },
+    "PhysicsModel": {
+      "enum": [
+        "fluid_flow",
+        "heat_transfer",
+        "structural_mechanics",
+        "electromagnetics",
+        "species_transport",
+        "radiation",
+        "porous_media",
+        "acoustics"
+      ],
+      "title": "PhysicsModel",
+      "type": "string"
+    },
+    "Point3D": {
+      "additionalProperties": false,
+      "properties": {
+        "x_m": {
+          "default": 0.0,
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "default": 0.0,
+          "title": "Y M",
+          "type": "number"
+        },
+        "z_m": {
+          "default": 0.0,
+          "title": "Z M",
+          "type": "number"
+        }
+      },
+      "title": "Point3D",
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/RegionRole"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "geometry_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Geometry Ids",
+          "type": "array"
+        },
+        "porous_model": {
+          "default": "none",
+          "enum": [
+            "none",
+            "darcy",
+            "darcy_forchheimer"
+          ],
+          "title": "Porous Model",
+          "type": "string"
+        },
+        "darcy_resistance_per_m2": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3D"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "forchheimer_resistance_per_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3D"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "RegionRole": {
+      "enum": [
+        "fluid",
+        "solid",
+        "porous"
+      ],
+      "title": "RegionRole",
+      "type": "string"
+    },
+    "Rotation3D": {
+      "additionalProperties": false,
+      "properties": {
+        "x_deg": {
+          "default": 0.0,
+          "title": "X Deg",
+          "type": "number"
+        },
+        "y_deg": {
+          "default": 0.0,
+          "title": "Y Deg",
+          "type": "number"
+        },
+        "z_deg": {
+          "default": 0.0,
+          "title": "Z Deg",
+          "type": "number"
+        }
+      },
+      "title": "Rotation3D",
+      "type": "object"
+    },
+    "SolverConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "default": "openfoam",
+          "title": "Adapter",
+          "type": "string"
+        },
+        "formulation": {
+          "default": "foamRun / fluid",
+          "title": "Formulation",
+          "type": "string"
+        },
+        "run_mode": {
+          "default": "steady",
+          "enum": [
+            "steady",
+            "transient"
+          ],
+          "title": "Run Mode",
+          "type": "string"
+        },
+        "start_time_s": {
+          "default": 0.0,
+          "title": "Start Time S",
+          "type": "number"
+        },
+        "end_time_s": {
+          "default": 100.0,
+          "exclusiveMinimum": 0,
+          "title": "End Time S",
+          "type": "number"
+        },
+        "time_step_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Step S"
+        },
+        "maximum_iterations": {
+          "default": 1000,
+          "minimum": 1,
+          "title": "Maximum Iterations",
+          "type": "integer"
+        },
+        "absolute_tolerance": {
+          "default": 1e-08,
+          "exclusiveMinimum": 0,
+          "title": "Absolute Tolerance",
+          "type": "number"
+        },
+        "relative_tolerance": {
+          "default": 0.0001,
+          "exclusiveMinimum": 0,
+          "title": "Relative Tolerance",
+          "type": "number"
+        },
+        "pressure_linear_solver": {
+          "default": "GAMG",
+          "title": "Pressure Linear Solver",
+          "type": "string"
+        },
+        "momentum_linear_solver": {
+          "default": "smoothSolver",
+          "title": "Momentum Linear Solver",
+          "type": "string"
+        },
+        "discretisation": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Discretisation",
+          "type": "object"
+        },
+        "parallel": {
+          "default": false,
+          "title": "Parallel",
+          "type": "boolean"
+        },
+        "cores": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Cores",
+          "type": "integer"
+        },
+        "decomposition": {
+          "default": "scotch",
+          "title": "Decomposition",
+          "type": "string"
+        },
+        "restart_policy": {
+          "default": "write checkpoints at defined intervals",
+          "title": "Restart Policy",
+          "type": "string"
+        },
+        "expert_options": {
+          "additionalProperties": true,
+          "title": "Expert Options",
+          "type": "object"
+        }
+      },
+      "title": "SolverConfiguration",
+      "type": "object"
+    },
+    "Vector3D": {
+      "additionalProperties": false,
+      "description": "Cartesian vector; dimensions/units are defined by the containing field.",
+      "properties": {
+        "x": {
+          "default": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "default": 0.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "title": "Vector3D",
+      "type": "object"
+    },
+    "VerificationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_balance_tolerance_percent": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Mass Balance Tolerance Percent",
+          "type": "number"
+        },
+        "energy_balance_tolerance_percent": {
+          "default": 2.0,
+          "exclusiveMinimum": 0,
+          "title": "Energy Balance Tolerance Percent",
+          "type": "number"
+        },
+        "mesh_independence_required": {
+          "default": true,
+          "title": "Mesh Independence Required",
+          "type": "boolean"
+        },
+        "benchmark_required": {
+          "default": false,
+          "title": "Benchmark Required",
+          "type": "boolean"
+        },
+        "measurement_comparison_required": {
+          "default": false,
+          "title": "Measurement Comparison Required",
+          "type": "boolean"
+        },
+        "acceptance_notes": {
+          "default": "",
+          "title": "Acceptance Notes",
+          "type": "string"
+        }
+      },
+      "title": "VerificationConfiguration",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": 2,
+      "enum": [
+        1,
+        2
+      ],
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "name": {
+      "default": "Untitled engineering model",
+      "title": "Name",
+      "type": "string"
+    },
+    "units": {
+      "const": "SI",
+      "default": "SI",
+      "title": "Units",
+      "type": "string"
+    },
+    "coordinate_system": {
+      "const": "cartesian_right_handed",
+      "default": "cartesian_right_handed",
+      "title": "Coordinate System",
+      "type": "string"
+    },
+    "geometry": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "box": "#/$defs/BoxGeometry",
+            "cylinder": "#/$defs/CylinderGeometry"
+          },
+          "propertyName": "shape"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/BoxGeometry"
+          },
+          {
+            "$ref": "#/$defs/CylinderGeometry"
+          }
+        ]
+      },
+      "title": "Geometry",
+      "type": "array"
+    },
+    "named_selections": {
+      "items": {
+        "$ref": "#/$defs/NamedSelection"
+      },
+      "title": "Named Selections",
+      "type": "array"
+    },
+    "equipment": {
+      "items": {
+        "$ref": "#/$defs/Equipment"
+      },
+      "title": "Equipment",
+      "type": "array"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/Material"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/Region"
+      },
+      "title": "Regions",
+      "type": "array"
+    },
+    "boundaries": {
+      "items": {
+        "$ref": "#/$defs/BoundaryCondition"
+      },
+      "title": "Boundaries",
+      "type": "array"
+    },
+    "physics": {
+      "$ref": "#/$defs/PhysicsConfiguration"
+    },
+    "mesh": {
+      "$ref": "#/$defs/MeshConfiguration"
+    },
+    "solver": {
+      "$ref": "#/$defs/SolverConfiguration"
+    },
+    "verification": {
+      "$ref": "#/$defs/VerificationConfiguration"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": true,
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "title": "EngineeringModel",
+  "type": "object"
+}

@@ -1,0 +1,31 @@
+schema_version: "0.1"
+project_id: "dc-v6-reference-001"
+name: "Data-centre airflow and thermal reference — v6"
+description: >-
+  Read-only registration of the established OpenFOAM Foundation 14 reference case.
+  This is a platform integration test input, not a claim that the case is physically validated.
+units:
+  length: m
+  mass: kg
+  time: s
+  temperature: K
+coordinate_frame:
+  id: room-xyz
+  axes: [X, Y, Z]
+  handedness: right
+assets:
+  - id: dc-v6-openfoam-case
+    kind: solver_case
+    path: "${DATA_CENTRE_V6_CASE}"
+    read_only: true
+    source_hash: null
+studies:
+  - id: dc-v6-transient-reference
+    name: "Transient buoyant room flow — 0 to 8 s"
+    type: transient
+    solver: openfoam-foundation14
+    case_asset_id: dc-v6-openfoam-case
+    notes:
+      - "Do not edit the registered source case."
+      - "The 8 s run completed numerically; this does not establish physical validation or steady convergence."
+      - "The supply velocity boundary condition imposes the inlet flow; it is not a fan-system response model."

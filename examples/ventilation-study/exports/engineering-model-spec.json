@@ -1,0 +1,159 @@
+{
+  "format": "PEx engineering model specification",
+  "schema_version": 1,
+  "solver_input_generated": false,
+  "notice": "Solver-neutral engineering model. A solver adapter must validate capabilities and map geometry, regions, boundaries, physics, mesh and numerics before generating executable input.",
+  "model": {
+    "schema_version": 1,
+    "model_id": "852273cf-4a95-4077-86d0-564d635d81af",
+    "name": "Ventilation Engineering Study",
+    "units": "SI",
+    "coordinate_system": "cartesian_right_handed",
+    "geometry": [
+      {
+        "id": "562b08e8-5c69-4ae2-bcc7-c8952ce984ef",
+        "name": "Computational envelope",
+        "position": {
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "z_m": 0.0
+        },
+        "rotation_deg": {
+          "x_deg": 0.0,
+          "y_deg": 0.0,
+          "z_deg": 0.0
+        },
+        "tags": [
+          "envelope"
+        ],
+        "visible": true,
+        "shape": "box",
+        "length_m": 18.0,
+        "width_m": 12.0,
+        "height_m": 4.0
+      }
+    ],
+    "equipment": [],
+    "materials": [
+      {
+        "id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+        "name": "Air",
+        "category": "fluid",
+        "density_kg_m3": 1.204,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "specific_heat_j_kg_k": 1006.0,
+        "thermal_conductivity_w_m_k": 0.0257,
+        "reference_temperature_K": 293.15,
+        "source": "Illustrative reference properties; confirm operating temperature and pressure.",
+        "notes": ""
+      }
+    ],
+    "regions": [
+      {
+        "id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+        "name": "Room air",
+        "role": "fluid",
+        "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+        "geometry_ids": [
+          "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+        ],
+        "porous_model": "none",
+        "darcy_resistance_per_m2": null,
+        "forchheimer_resistance_per_m": null,
+        "notes": ""
+      }
+    ],
+    "boundaries": [],
+    "physics": {
+      "models": [
+        "fluid_flow",
+        "heat_transfer"
+      ],
+      "fluid_formulation": "incompressible",
+      "turbulence_model": "k-omega SST",
+      "energy_equation": true,
+      "buoyancy_model": "off",
+      "radiation_model": "off",
+      "species": [],
+      "gravity_m_s2": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -9.81
+      },
+      "source_terms": [],
+      "coupling_pairs": [],
+      "expert_equation_notes": ""
+    },
+    "mesh": {
+      "engine": "gmsh",
+      "global_size_m": 0.25,
+      "minimum_size_m": 0.025,
+      "growth_rate": 1.2,
+      "boundary_layers": 3,
+      "first_layer_height_m": 0.003,
+      "target_y_plus": null,
+      "local_controls": [],
+      "quality_targets": {
+        "maximum_non_orthogonality_deg": 65.0,
+        "maximum_skewness": 4.0
+      }
+    },
+    "solver": {
+      "adapter": "openfoam",
+      "formulation": "foamRun / fluid",
+      "run_mode": "steady",
+      "start_time_s": 0.0,
+      "end_time_s": 100.0,
+      "time_step_s": null,
+      "maximum_iterations": 1000,
+      "absolute_tolerance": 1e-08,
+      "relative_tolerance": 0.0001,
+      "pressure_linear_solver": "GAMG",
+      "momentum_linear_solver": "smoothSolver",
+      "discretisation": {},
+      "parallel": false,
+      "cores": 1,
+      "decomposition": "scotch",
+      "restart_policy": "write checkpoints at defined intervals",
+      "expert_options": {}
+    },
+    "verification": {
+      "mass_balance_tolerance_percent": 1.0,
+      "energy_balance_tolerance_percent": 2.0,
+      "mesh_independence_required": true,
+      "benchmark_required": false,
+      "measurement_comparison_required": false,
+      "acceptance_notes": ""
+    },
+    "assumptions": [
+      "Legacy workspace region-to-geometry assignments are provisional and must be reviewed in Model Studio."
+    ],
+    "provenance": {
+      "imported_from": "pex-workspace.json",
+      "import_method": "best_effort_v1_workspace_migration"
+    }
+  },
+  "validation": [
+    {
+      "severity": "warning",
+      "code": "INLET_NOT_DEFINED",
+      "location": "boundaries",
+      "message": "No fluid inlet boundary has been defined.",
+      "action": "Define inlets, outlets and walls appropriate to the physical problem."
+    },
+    {
+      "severity": "warning",
+      "code": "OUTLET_NOT_DEFINED",
+      "location": "boundaries",
+      "message": "No fluid outlet boundary has been defined.",
+      "action": "Define a pressure, mass-flow or other physically appropriate outlet."
+    },
+    {
+      "severity": "info",
+      "code": "SOLVER_HANDOFF_GATED",
+      "location": "solver",
+      "message": "This model is a solver-neutral engineering definition.",
+      "action": "Generate solver input only through an adapter capability check and explicit mapping review."
+    }
+  ]
+}

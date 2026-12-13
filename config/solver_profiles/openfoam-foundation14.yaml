@@ -1,0 +1,13 @@
+profile_id: openfoam-foundation14-local
+solver: openfoam
+flavour: foundation
+expected_major_version: 14
+executable: foamRun
+environment_script: null  # Set explicitly if the OpenFOAM environment is not already sourced.
+execution:
+  mode: local
+  mpi_launcher: mpirun
+  default_ranks: 1
+case_policy:
+  source_case_read_only: true
+  create_working_copy_for_mutations: true

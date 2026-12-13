@@ -1,0 +1,34 @@
+# PEx portable configuration example.
+# Copy this file to your OS-specific PEx user configuration directory.
+
+[environment]
+# Set paths using the current user's home directory.
+# PHYSICS_GUIDANCE_ROOT = "${HOME}/path/to/physics-guidance-main"
+
+[executables]
+# Set an explicit executable only when automatic detection fails.
+# openfoam = ""
+# code_saturne = ""
+# elmer = ""
+# precice = ""
+# freecad = ""
+# salome = ""
+# gmsh = ""
+# paraview = ""
+# blender = ""
+
+[mpi]
+# Choose the MPI implementation independently for each solver.
+# openfoam = ""
+# code_saturne = ""
+# elmer = ""
+
+[resources]
+# Zero means automatic discovery, not unlimited resource allocation.
+max_workers = 0
+
+# Reserve this amount of memory for the operating system.
+memory_reserve_gib = 4
+
+# Optional scratch directory. Empty means use the platform default.
+scratch_dir = ""

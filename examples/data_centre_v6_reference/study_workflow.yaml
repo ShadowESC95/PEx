@@ -1,0 +1,25 @@
+workflow_id: dc-v6-reference-import
+purpose: register_and_audit_existing_case
+nodes:
+  - id: validate_manifest
+    type: platform.project.validate
+  - id: probe_openfoam
+    type: adapter.openfoam.probe
+    depends_on: [validate_manifest]
+  - id: inspect_case_read_only
+    type: adapter.openfoam.inspect_case
+    depends_on: [probe_openfoam]
+    parameters:
+      case_asset_id: dc-v6-openfoam-case
+      read_only: true
+  - id: import_existing_energy_audit
+    type: platform.results.import_csv
+    depends_on: [inspect_case_read_only]
+    parameters:
+      relative_path: "postProcessing/thermal_energy/full_enthalpy_energy_balance_audit.csv"
+      optional: true
+  - id: create_run_record
+    type: platform.run.record
+    depends_on: [inspect_case_read_only, import_existing_energy_audit]
+
+# This is a declarative starter workflow. Execution nodes are not implemented yet.

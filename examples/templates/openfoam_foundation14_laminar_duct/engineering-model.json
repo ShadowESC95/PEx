@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "model_id": "pex-example-laminar-duct-v1",
+  "name": "Laminar rectangular duct flow — OpenFOAM Foundation 14 starter",
+  "units": "SI",
+  "coordinate_system": "cartesian_right_handed",
+  "geometry": [
+    {
+      "id": "geometry-duct",
+      "name": "Rectangular duct fluid volume",
+      "position": {
+        "x_m": 0.5,
+        "y_m": 0.05,
+        "z_m": 0.05
+      },
+      "rotation_deg": {
+        "x_deg": 0.0,
+        "y_deg": 0.0,
+        "z_deg": 0.0
+      },
+      "tags": [],
+      "visible": true,
+      "shape": "box",
+      "length_m": 1.0,
+      "width_m": 0.1,
+      "height_m": 0.1
+    }
+  ],
+  "named_selections": [],
+  "equipment": [],
+  "materials": [
+    {
+      "id": "material-air",
+      "name": "Air at reference ambient conditions",
+      "category": "fluid",
+      "density_kg_m3": 1.225,
+      "dynamic_viscosity_pa_s": 0.0000181,
+      "specific_heat_j_kg_k": null,
+      "thermal_conductivity_w_m_k": null,
+      "reference_temperature_K": null,
+      "source": "Illustrative engineering example; replace with project-specific properties",
+      "notes": ""
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-fluid",
+      "name": "Duct air volume",
+      "role": "fluid",
+      "material_id": "material-air",
+      "geometry_ids": [
+        "geometry-duct"
+      ],
+      "porous_model": "none",
+      "darcy_resistance_per_m2": null,
+      "forchheimer_resistance_per_m": null,
+      "notes": ""
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "boundary-inlet",
+      "name": "Duct inlet",
+      "region_id": "region-fluid",
+      "geometry_ids": [
+        "geometry-duct"
+      ],
+      "named_selection_ids": [],
+      "kind": "inlet",
+      "physics": "fluid",
+      "condition": "uniform velocity",
+      "quantity": "velocity",
+      "value": null,
+      "vector_value": {
+        "x": 0.01,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "units": "m/s",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "Uniform x-directed inlet velocity for the illustrative laminar duct case."
+    },
+    {
+      "id": "boundary-outlet",
+      "name": "Duct outlet",
+      "region_id": "region-fluid",
+      "geometry_ids": [
+        "geometry-duct"
+      ],
+      "named_selection_ids": [],
+      "kind": "outlet",
+      "physics": "fluid",
+      "condition": "gauge pressure",
+      "quantity": "gauge pressure",
+      "value": 0.0,
+      "vector_value": null,
+      "units": "Pa",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": ""
+    },
+    {
+      "id": "boundary-walls",
+      "name": "Duct walls",
+      "region_id": "region-fluid",
+      "geometry_ids": [
+        "geometry-duct"
+      ],
+      "named_selection_ids": [],
+      "kind": "wall",
+      "physics": "fluid",
+      "condition": "no-slip",
+      "quantity": "",
+      "value": null,
+      "vector_value": null,
+      "units": "",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": ""
+    }
+  ],
+  "physics": {
+    "models": [
+      "fluid_flow"
+    ],
+    "fluid_formulation": "incompressible",
+    "turbulence_model": "laminar",
+    "energy_equation": false,
+    "buoyancy_model": "off",
+    "radiation_model": "off",
+    "species": [],
+    "gravity_m_s2": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "source_terms": [],
+    "coupling_pairs": [],
+    "expert_equation_notes": ""
+  },
+  "mesh": {
+    "engine": "imported",
+    "global_size_m": 0.025,
+    "minimum_size_m": 0.01,
+    "growth_rate": 1.2,
+    "boundary_layers": 0,
+    "first_layer_height_m": null,
+    "target_y_plus": null,
+    "local_controls": [],
+    "quality_targets": {
+      "maximum_non_orthogonality_deg": 65.0,
+      "maximum_skewness": 4.0
+    }
+  },
+  "solver": {
+    "adapter": "openfoam-foundation14",
+    "formulation": "foamRun / incompressibleFluid",
+    "run_mode": "steady",
+    "start_time_s": 0.0,
+    "end_time_s": 100.0,
+    "time_step_s": null,
+    "maximum_iterations": 1500,
+    "absolute_tolerance": 1e-8,
+    "relative_tolerance": 0.0001,
+    "pressure_linear_solver": "GAMG",
+    "momentum_linear_solver": "smoothSolver",
+    "discretisation": {},
+    "parallel": false,
+    "cores": 1,
+    "decomposition": "scotch",
+    "restart_policy": "write checkpoints at defined intervals",
+    "expert_options": {}
+  },
+  "verification": {
+    "mass_balance_tolerance_percent": 1.0,
+    "energy_balance_tolerance_percent": 2.0,
+    "mesh_independence_required": true,
+    "benchmark_required": false,
+    "measurement_comparison_required": false,
+    "acceptance_notes": ""
+  },
+  "assumptions": [
+    "Illustrative single-region, laminar, incompressible, isothermal duct flow.",
+    "Gravity/body forces are intentionally excluded; this example sets the gravity vector to zero.",
+    "The mesh is generated separately from the included blockMeshDict.",
+    "Material properties and inlet velocity are example values and require engineering review for real use.",
+    "No solver convergence or physical validation is implied by this template."
+  ],
+  "provenance": {}
+}

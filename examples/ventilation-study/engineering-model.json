@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "model_id": "852273cf-4a95-4077-86d0-564d635d81af",
+  "name": "Ventilation Engineering Study",
+  "units": "SI",
+  "coordinate_system": "cartesian_right_handed",
+  "geometry": [
+    {
+      "id": "562b08e8-5c69-4ae2-bcc7-c8952ce984ef",
+      "name": "Computational envelope",
+      "position": {
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "z_m": 0.0
+      },
+      "rotation_deg": {
+        "x_deg": 0.0,
+        "y_deg": 0.0,
+        "z_deg": 0.0
+      },
+      "tags": [
+        "envelope"
+      ],
+      "visible": true,
+      "shape": "box",
+      "length_m": 18.0,
+      "width_m": 12.0,
+      "height_m": 4.0
+    },
+    {
+      "id": "348ebbf8-fc36-43fd-9097-2ca2a68707b5",
+      "name": "Server rack R01",
+      "position": {
+        "x_m": 2.0,
+        "y_m": 2.0,
+        "z_m": 0.0
+      },
+      "rotation_deg": {
+        "x_deg": 0.0,
+        "y_deg": 0.0,
+        "z_deg": 0.0
+      },
+      "tags": [],
+      "visible": true,
+      "shape": "box",
+      "length_m": 0.6,
+      "width_m": 1.2,
+      "height_m": 2.0
+    },
+    {
+      "id": "6365e0fc-293b-433c-8204-153d085ed5a4",
+      "name": "Supply fan F01",
+      "position": {
+        "x_m": 9.0,
+        "y_m": 0.5,
+        "z_m": 2.5
+      },
+      "rotation_deg": {
+        "x_deg": 0.0,
+        "y_deg": 0.0,
+        "z_deg": 0.0
+      },
+      "tags": [],
+      "visible": true,
+      "shape": "cylinder",
+      "radius_m": 0.3,
+      "height_m": 0.5,
+      "axis": "y"
+    }
+  ],
+  "named_selections": [
+    {
+      "id": "fdb4a933-40e8-42d0-a093-fd3a44aaa262",
+      "name": "Supply_Inlet",
+      "entity_dimension": "surface",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "subentities": [
+        "y_min"
+      ],
+      "selection_method": "semantic_labels",
+      "notes": "Supply air entry; positive Y flow direction"
+    },
+    {
+      "id": "64803773-a8ac-46c6-ae83-c9cdc04fa0e6",
+      "name": "Exhaust_Outlet",
+      "entity_dimension": "surface",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "subentities": [
+        "y_max"
+      ],
+      "selection_method": "semantic_labels",
+      "notes": "Extract air outlet"
+    },
+    {
+      "id": "930d23d9-81ee-498d-87a3-33e93d060f84",
+      "name": "Side_Walls",
+      "entity_dimension": "surface",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "subentities": [
+        "x_min",
+        "x_max"
+      ],
+      "selection_method": "semantic_labels",
+      "notes": "Room lateral walls"
+    },
+    {
+      "id": "16af581d-64cf-4040-b735-b07083c3c5e1",
+      "name": "Floor",
+      "entity_dimension": "surface",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "subentities": [
+        "z_min"
+      ],
+      "selection_method": "semantic_labels",
+      "notes": ""
+    },
+    {
+      "id": "5606ad99-6299-4f81-87d0-41ae3bd9eca0",
+      "name": "Ceiling",
+      "entity_dimension": "surface",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "subentities": [
+        "z_max"
+      ],
+      "selection_method": "semantic_labels",
+      "notes": ""
+    }
+  ],
+  "equipment": [
+    {
+      "id": "f24fc1da-8e3e-4819-8848-a05b12a05a50",
+      "name": "Server rack R01",
+      "kind": "server_rack",
+      "geometry_id": "348ebbf8-fc36-43fd-9097-2ca2a68707b5",
+      "quantity": 1,
+      "power_w": 0.0,
+      "thermal_power_w": 0.0,
+      "airflow_m3_s": 0.0,
+      "pressure_rise_pa": 0.0,
+      "rotational_speed_rpm": 0.0,
+      "efficiency": null,
+      "fan_curve": [],
+      "notes": ""
+    },
+    {
+      "id": "6128767b-ce55-4e7b-ab21-cb59d6491d74",
+      "name": "Supply fan F01",
+      "kind": "fan",
+      "geometry_id": "6365e0fc-293b-433c-8204-153d085ed5a4",
+      "quantity": 1,
+      "power_w": 0.0,
+      "thermal_power_w": 0.0,
+      "airflow_m3_s": 0.0,
+      "pressure_rise_pa": 0.0,
+      "rotational_speed_rpm": 0.0,
+      "efficiency": null,
+      "fan_curve": [],
+      "notes": ""
+    }
+  ],
+  "materials": [
+    {
+      "id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "name": "Air",
+      "category": "fluid",
+      "density_kg_m3": 1.204,
+      "dynamic_viscosity_pa_s": 1.81e-05,
+      "specific_heat_j_kg_k": 1006.0,
+      "thermal_conductivity_w_m_k": 0.0257,
+      "reference_temperature_K": 293.15,
+      "source": "Illustrative reference properties; confirm operating temperature and pressure.",
+      "notes": ""
+    }
+  ],
+  "regions": [
+    {
+      "id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "name": "Room air",
+      "role": "fluid",
+      "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "geometry_ids": [
+        "562b08e8-5c69-4ae2-bcc7-c8952ce984ef"
+      ],
+      "porous_model": "none",
+      "darcy_resistance_per_m2": null,
+      "forchheimer_resistance_per_m": null,
+      "notes": ""
+    },
+    {
+      "id": "81ebeb79-87fa-4fc2-8aff-dfa2dadabe46",
+      "name": "R01 porous cell zone",
+      "role": "porous",
+      "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "geometry_ids": [
+        "348ebbf8-fc36-43fd-9097-2ca2a68707b5"
+      ],
+      "porous_model": "darcy_forchheimer",
+      "darcy_resistance_per_m2": null,
+      "forchheimer_resistance_per_m": null,
+      "notes": "Porous server rack. Darcy and Forchheimer coefficients require equipment calibration."
+    },
+    {
+      "id": "84b2edf5-2693-4a55-8aa4-33c83903fb30",
+      "name": "Supply fan actuator zone",
+      "role": "fluid",
+      "material_id": "e80e7c3b-8d6a-4334-82ae-56a8df545a47",
+      "geometry_ids": [
+        "6365e0fc-293b-433c-8204-153d085ed5a4"
+      ],
+      "porous_model": "none",
+      "darcy_resistance_per_m2": null,
+      "forchheimer_resistance_per_m": null,
+      "notes": "Fan actuator volume. Operating point and pressure-rise characteristic require manufacturer data or measurement."
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "7d2df5fb-c80a-4cfc-b76d-b216e97d1a44",
+      "name": "PEx Guided — Supply inlet",
+      "region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "geometry_ids": [],
+      "named_selection_ids": [
+        "fdb4a933-40e8-42d0-a093-fd3a44aaa262"
+      ],
+      "kind": "inlet",
+      "physics": "fluid",
+      "condition": "fixedVelocity",
+      "quantity": "velocity",
+      "value": null,
+      "vector_value": {
+        "x": 0.0,
+        "y": 0.5,
+        "z": 0.0
+      },
+      "units": "m/s",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "Generated by PEx guided preparation. Review the physical direction and solver mapping."
+    },
+    {
+      "id": "59597c12-d5ff-4248-812c-b842a25d65f6",
+      "name": "PEx Guided — Exhaust outlet",
+      "region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "geometry_ids": [],
+      "named_selection_ids": [
+        "64803773-a8ac-46c6-ae83-c9cdc04fa0e6"
+      ],
+      "kind": "outlet",
+      "physics": "fluid",
+      "condition": "fixedStaticPressure",
+      "quantity": "pressure",
+      "value": 0.0,
+      "vector_value": null,
+      "units": "Pa",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "Gauge/reference pressure convention must be reviewed for the chosen solver and case."
+    },
+    {
+      "id": "b5d00f79-cee1-471b-a742-08e9ad1ffa4e",
+      "name": "PEx Guided — Wall — Side_Walls",
+      "region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "geometry_ids": [],
+      "named_selection_ids": [
+        "930d23d9-81ee-498d-87a3-33e93d060f84"
+      ],
+      "kind": "wall",
+      "physics": "fluid",
+      "condition": "noSlip",
+      "quantity": "velocity",
+      "value": 0.0,
+      "vector_value": null,
+      "units": "m/s",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "No-slip wall assumption created by PEx guided preparation; review wall motion/roughness as applicable."
+    },
+    {
+      "id": "0515f0e1-5924-4099-9e74-527bf3e5147c",
+      "name": "PEx Guided — Wall — Floor",
+      "region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "geometry_ids": [],
+      "named_selection_ids": [
+        "16af581d-64cf-4040-b735-b07083c3c5e1"
+      ],
+      "kind": "wall",
+      "physics": "fluid",
+      "condition": "noSlip",
+      "quantity": "velocity",
+      "value": 0.0,
+      "vector_value": null,
+      "units": "m/s",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "No-slip wall assumption created by PEx guided preparation; review wall motion/roughness as applicable."
+    },
+    {
+      "id": "083d975c-7206-4684-8bc3-21f244baec2d",
+      "name": "PEx Guided — Wall — Ceiling",
+      "region_id": "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+      "geometry_ids": [],
+      "named_selection_ids": [
+        "5606ad99-6299-4f81-87d0-41ae3bd9eca0"
+      ],
+      "kind": "wall",
+      "physics": "fluid",
+      "condition": "noSlip",
+      "quantity": "velocity",
+      "value": 0.0,
+      "vector_value": null,
+      "units": "m/s",
+      "profile": "uniform",
+      "source_path": "",
+      "notes": "No-slip wall assumption created by PEx guided preparation; review wall motion/roughness as applicable."
+    }
+  ],
+  "physics": {
+    "models": [
+      "fluid_flow",
+      "heat_transfer",
+      "porous_media"
+    ],
+    "fluid_formulation": "incompressible",
+    "turbulence_model": "k-omega SST",
+    "energy_equation": true,
+    "buoyancy_model": "off",
+    "radiation_model": "off",
+    "species": [],
+    "gravity_m_s2": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -9.81
+    },
+    "source_terms": [],
+    "coupling_pairs": [],
+    "expert_equation_notes": ""
+  },
+  "mesh": {
+    "engine": "gmsh",
+    "global_size_m": 0.25,
+    "minimum_size_m": 0.025,
+    "growth_rate": 1.2,
+    "boundary_layers": 3,
+    "first_layer_height_m": 0.003,
+    "target_y_plus": null,
+    "local_controls": [],
+    "quality_targets": {
+      "maximum_non_orthogonality_deg": 65.0,
+      "maximum_skewness": 4.0
+    }
+  },
+  "solver": {
+    "adapter": "openfoam",
+    "formulation": "foamRun / fluid",
+    "run_mode": "steady",
+    "start_time_s": 0.0,
+    "end_time_s": 100.0,
+    "time_step_s": null,
+    "maximum_iterations": 1000,
+    "absolute_tolerance": 1e-08,
+    "relative_tolerance": 0.0001,
+    "pressure_linear_solver": "GAMG",
+    "momentum_linear_solver": "smoothSolver",
+    "discretisation": {},
+    "parallel": false,
+    "cores": 1,
+    "decomposition": "scotch",
+    "restart_policy": "write checkpoints at defined intervals",
+    "expert_options": {}
+  },
+  "verification": {
+    "mass_balance_tolerance_percent": 1.0,
+    "energy_balance_tolerance_percent": 2.0,
+    "mesh_independence_required": true,
+    "benchmark_required": false,
+    "measurement_comparison_required": false,
+    "acceptance_notes": ""
+  },
+  "assumptions": [
+    "Legacy workspace region-to-geometry assignments are provisional and must be reviewed in Model Studio."
+  ],
+  "provenance": {
+    "imported_from": "pex-workspace.json",
+    "import_method": "best_effort_v1_workspace_migration"
+  }
+}

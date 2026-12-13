@@ -1,0 +1,3 @@
+PEx was migrated from: ~/Desktop/physics-guidance-main
+Migration date (UTC): 2026-12-11T18:04:31.079860+00:00
+Original software snapshots are retained in archive/.

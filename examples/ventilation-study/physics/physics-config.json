@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "project_model_id": "852273cf-4a95-4077-86d0-564d635d81af",
+  "profile": "basic",
+  "instances": [
+    {
+      "id": "eca58de9-d237-479b-829c-cfafbd7441ae",
+      "model_key": "fluid_flow",
+      "name": "Fluid flow",
+      "enabled": true,
+      "formulation": "incompressible",
+      "region_ids": [
+        "2cab9b71-42ed-492b-ab88-1b746c8ee428",
+        "84b2edf5-2693-4a55-8aa4-33c83903fb30"
+      ],
+      "options": {},
+      "assumptions": [
+        "State whether density is constant or variable."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "7f66bfac-aa37-4b4e-85c2-de229a6ec04d",
+      "model_key": "heat_transfer",
+      "name": "Heat transfer",
+      "enabled": true,
+      "formulation": "fluid_energy",
+      "region_ids": [
+        "2cab9b71-42ed-492b-ab88-1b746c8ee428"
+      ],
+      "options": {},
+      "assumptions": [
+        "State constant or temperature-dependent properties."
+      ],
+      "notes": ""
+    },
+    {
+      "id": "b90d9276-88fc-44e6-bb65-d61dd0f3dc19",
+      "model_key": "porous_media",
+      "name": "Porous media — R01 porous cell zone",
+      "enabled": true,
+      "formulation": "darcy_forchheimer",
+      "region_ids": [
+        "81ebeb79-87fa-4fc2-8aff-dfa2dadabe46"
+      ],
+      "options": {},
+      "assumptions": [
+        "Resistance coefficients must be supplied and reviewed before solver input generation."
+      ],
+      "notes": ""
+    }
+  ],
+  "couplings": [],
+  "material_laws": [],
+  "source_terms": [],
+  "expert_notes": ""
+}

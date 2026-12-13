@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "id": "data-centre-v6-porous-racks",
+      "name": "Data Centre v6 — airflow and thermal engineering (reference example)",
+      "kind": "reference_example",
+      "root_from_pex_root": "examples/data-centre-v6",
+      "source_bundle": "examples/data-centre-v6/source-bundle",
+      "workspace": "examples/data-centre-v6/workspace",
+      "authoritative_variant": "source-bundle/variants/ventilated_room_v6_porous_racks",
+      "runs": "examples/data-centre-v6/cfd/runs/openfoam",
+      "disciplines": [
+        "CAD",
+        "BIM",
+        "CFD",
+        "THERM",
+        "MULTIPHYSICS"
+      ],
+      "historical_run_manifests": 12,
+      "historical_path_references": 553,
+      "status": "migrated_reference_example"
+    },
+    {
+      "id": "ventilation-study-demo",
+      "name": "Ventilation Engineering Study (PEx demonstration)",
+      "kind": "reference_example",
+      "root_from_pex_root": "examples/ventilation-study",
+      "workspace": "examples/ventilation-study",
+      "disciplines": [
+        "CAD",
+        "CFD",
+        "MULTIPHYSICS"
+      ],
+      "status": "migrated_reference_example"
+    }
+  ],
+  "updated_utc": "2026-12-12T01:31:58.911229+00:00"
+}

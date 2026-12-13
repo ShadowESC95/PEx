@@ -1,0 +1,523 @@
+{
+  "$defs": {
+    "CouplingData": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "source_field": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Source Field",
+          "type": "string"
+        },
+        "target_field": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Target Field",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Units",
+          "type": "string"
+        },
+        "conservative": {
+          "default": false,
+          "title": "Conservative",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "source_field",
+        "target_field",
+        "units"
+      ],
+      "title": "CouplingData",
+      "type": "object"
+    },
+    "MaterialPropertyLaw": {
+      "additionalProperties": false,
+      "description": "Explicit material property curve; expressions are never evaluated as Python.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "material_id": {
+          "title": "Material Id",
+          "type": "string"
+        },
+        "property_key": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Property Key",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Units",
+          "type": "string"
+        },
+        "law_type": {
+          "default": "constant",
+          "enum": [
+            "constant",
+            "linear",
+            "polynomial",
+            "tabulated"
+          ],
+          "title": "Law Type",
+          "type": "string"
+        },
+        "reference_temperature_K": {
+          "default": 293.15,
+          "exclusiveMinimum": 0,
+          "title": "Reference Temperature K",
+          "type": "number"
+        },
+        "coefficients": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "table": {
+          "items": {
+            "$ref": "#/$defs/MaterialTablePoint"
+          },
+          "title": "Table",
+          "type": "array"
+        },
+        "valid_temperature_min_K": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Temperature Min K"
+        },
+        "valid_temperature_max_K": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Temperature Max K"
+        },
+        "uncertainty_percent": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Percent"
+        },
+        "source": {
+          "default": "User supplied",
+          "title": "Source",
+          "type": "string"
+        },
+        "revision": {
+          "default": "1",
+          "title": "Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material_id",
+        "property_key",
+        "units"
+      ],
+      "title": "MaterialPropertyLaw",
+      "type": "object"
+    },
+    "MaterialTablePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature K",
+          "type": "number"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "temperature_K",
+        "value"
+      ],
+      "title": "MaterialTablePoint",
+      "type": "object"
+    },
+    "PhysicsCoupling": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "backend": {
+          "default": "precice",
+          "enum": [
+            "internal",
+            "precice"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "source_instance_id": {
+          "title": "Source Instance Id",
+          "type": "string"
+        },
+        "target_instance_id": {
+          "title": "Target Instance Id",
+          "type": "string"
+        },
+        "source_region_id": {
+          "title": "Source Region Id",
+          "type": "string"
+        },
+        "target_region_id": {
+          "title": "Target Region Id",
+          "type": "string"
+        },
+        "interface_selection_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interface Selection Id"
+        },
+        "scheme": {
+          "default": "serial_implicit",
+          "enum": [
+            "serial_explicit",
+            "parallel_explicit",
+            "serial_implicit",
+            "parallel_implicit"
+          ],
+          "title": "Scheme",
+          "type": "string"
+        },
+        "mapping_method": {
+          "default": "nearest_projection",
+          "enum": [
+            "nearest_neighbor",
+            "nearest_projection",
+            "rbf"
+          ],
+          "title": "Mapping Method",
+          "type": "string"
+        },
+        "mapping_constraint": {
+          "default": "conservative",
+          "enum": [
+            "consistent",
+            "conservative"
+          ],
+          "title": "Mapping Constraint",
+          "type": "string"
+        },
+        "time_window_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Window S"
+        },
+        "maximum_iterations": {
+          "default": 50,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Maximum Iterations",
+          "type": "integer"
+        },
+        "relative_convergence_tolerance": {
+          "default": 1e-06,
+          "exclusiveMinimum": 0,
+          "title": "Relative Convergence Tolerance",
+          "type": "number"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/$defs/CouplingData"
+          },
+          "title": "Data",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source_instance_id",
+        "target_instance_id",
+        "source_region_id",
+        "target_region_id"
+      ],
+      "title": "PhysicsCoupling",
+      "type": "object"
+    },
+    "PhysicsInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "model_key": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Model Key",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "formulation": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Formulation",
+          "type": "string"
+        },
+        "region_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Region Ids",
+          "type": "array"
+        },
+        "options": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Options",
+          "type": "object"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_key",
+        "name",
+        "formulation"
+      ],
+      "title": "PhysicsInstance",
+      "type": "object"
+    },
+    "PhysicsSourceTerm": {
+      "additionalProperties": false,
+      "description": "Solver-neutral source-term declaration; expression is never executed by PEx.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "physics_instance_id": {
+          "title": "Physics Instance Id",
+          "type": "string"
+        },
+        "region_id": {
+          "title": "Region Id",
+          "type": "string"
+        },
+        "target_variable": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Target Variable",
+          "type": "string"
+        },
+        "expression": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Units",
+          "type": "string"
+        },
+        "sign_convention": {
+          "default": "solver_specific",
+          "enum": [
+            "positive_adds_to_equation",
+            "positive_removes_from_equation",
+            "solver_specific"
+          ],
+          "title": "Sign Convention",
+          "type": "string"
+        },
+        "reference": {
+          "default": "User supplied",
+          "title": "Reference",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "physics_instance_id",
+        "region_id",
+        "target_variable",
+        "expression",
+        "units"
+      ],
+      "title": "PhysicsSourceTerm",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "project_model_id": {
+      "title": "Project Model Id",
+      "type": "string"
+    },
+    "profile": {
+      "default": "basic",
+      "enum": [
+        "basic",
+        "advanced",
+        "expert"
+      ],
+      "title": "Profile",
+      "type": "string"
+    },
+    "instances": {
+      "items": {
+        "$ref": "#/$defs/PhysicsInstance"
+      },
+      "title": "Instances",
+      "type": "array"
+    },
+    "couplings": {
+      "items": {
+        "$ref": "#/$defs/PhysicsCoupling"
+      },
+      "title": "Couplings",
+      "type": "array"
+    },
+    "material_laws": {
+      "items": {
+        "$ref": "#/$defs/MaterialPropertyLaw"
+      },
+      "title": "Material Laws",
+      "type": "array"
+    },
+    "source_terms": {
+      "items": {
+        "$ref": "#/$defs/PhysicsSourceTerm"
+      },
+      "title": "Source Terms",
+      "type": "array"
+    },
+    "expert_notes": {
+      "default": "",
+      "title": "Expert Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_model_id"
+  ],
+  "title": "PhysicsProjectConfig",
+  "type": "object"
+}

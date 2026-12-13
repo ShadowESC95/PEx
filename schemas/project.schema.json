@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/PEx/project.schema.json",
+  "title": "PEx project manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "name",
+    "units",
+    "coordinate_frame",
+    "assets",
+    "studies"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "length",
+        "mass",
+        "time",
+        "temperature"
+      ],
+      "properties": {
+        "length": {
+          "const": "m"
+        },
+        "mass": {
+          "const": "kg"
+        },
+        "time": {
+          "const": "s"
+        },
+        "temperature": {
+          "const": "K"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coordinate_frame": {
+      "type": "object",
+      "required": [
+        "id",
+        "axes",
+        "handedness"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "handedness": {
+          "enum": [
+            "right"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "geometry",
+              "mesh",
+              "solver_case",
+              "ifc",
+              "result",
+              "document"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "read_only": {
+            "type": "boolean"
+          },
+          "source_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "studies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "solver"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "steady",
+              "transient",
+              "parametric",
+              "mesh_sensitivity",
+              "coupled"
+            ]
+          },
+          "solver": {
+            "type": "string"
+          },
+          "case_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

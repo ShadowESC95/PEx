@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "38300c0b-8c95-4052-9ed9-fe081f569050",
+  "created_utc": "2026-12-11T01:12:51.858498+00:00",
+  "updated_utc": "2026-12-11T01:19:14.948175+00:00",
+  "project": {
+    "name": "Ventilation Engineering Study",
+    "description": "",
+    "discipline": "Thermal / fluids",
+    "application": "General engineering model",
+    "study_type": "Steady-state CFD",
+    "units": "SI",
+    "owner": ""
+  },
+  "brief": {
+    "problem_statement": "",
+    "objectives": "",
+    "deliverables": "",
+    "acceptance_criteria": "",
+    "operating_conditions": "",
+    "assumptions": "",
+    "data_sources": []
+  },
+  "geometry": {
+    "source_type": "Parametric envelope",
+    "source_path": "",
+    "units": "m",
+    "length_m": 18.0,
+    "width_m": 12.0,
+    "height_m": 4.0,
+    "equipment": []
+  },
+  "regions": [
+    {
+      "name": "Room air",
+      "region_type": "Fluid",
+      "material": "Air",
+      "description": "Primary fluid volume; replace envelope approximation with CAD volume assignments."
+    }
+  ],
+  "boundaries": [],
+  "mesh": {
+    "engine": "Gmsh",
+    "global_size_m": 0.25,
+    "minimum_size_m": 0.025,
+    "growth_rate": 1.2,
+    "boundary_layers": 3,
+    "first_layer_height_m": 0.003,
+    "curvature_refinement": true,
+    "quality_target": "Balanced",
+    "strategy_checks": []
+  },
+  "physics": {
+    "models": [
+      "Fluid flow",
+      "Heat transfer"
+    ],
+    "turbulence_model": "k-omega SST",
+    "buoyancy_model": "Off",
+    "radiation_model": "Off",
+    "porous_media_model": "Darcy-Forchheimer",
+    "gravity_m_s2": 9.81,
+    "reference_temperature_K": 293.15
+  },
+  "solver": {
+    "engine": "OpenFOAM",
+    "solver": "foamRun / fluid",
+    "run_mode": "Steady-state",
+    "start_time_s": 0.0,
+    "end_time_s": 100.0,
+    "time_step_s": 0.01,
+    "write_interval_s": 1.0,
+    "maximum_iterations": 1000,
+    "absolute_tolerance": 0.0,
+    "relative_tolerance": 0.0001,
+    "parallel": false,
+    "cores": 1
+  },
+  "verification": {
+    "mass_balance_tolerance_percent": 1.0,
+    "energy_balance_tolerance_percent": 2.0,
+    "required_checks": []
+  },
+  "results": {
+    "files": []
+  },
+  "integration": {
+    "solver_handoff_state": "Not generated",
+    "notes": "Solver-neutral engineering model. Adapter mapping and capability validation are required before execution."
+  }
+}

@@ -1,0 +1,20 @@
+study:
+  id: dc_supply_velocity_v2
+  description: >
+    Instrumented data-centre supply velocity sensitivity study.
+    Rack heat loads and Darcy-Forchheimer resistance remain fixed.
+
+  parameter: supply_velocity_m_s
+  end_time: 8.2
+  reserve_gib: 4.0
+  engineering_metrics: true
+
+  variants:
+    - id: baseline
+      value_m_s: 0.5
+
+    - id: low_velocity
+      value_m_s: 0.4
+
+    - id: high_velocity
+      value_m_s: 0.6

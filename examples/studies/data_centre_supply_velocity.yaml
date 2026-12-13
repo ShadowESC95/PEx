@@ -1,0 +1,23 @@
+study:
+  id: dc_supply_velocity_v1
+  description: >
+    Data-centre cold-aisle supply velocity sensitivity.
+    Rack heat loads and Darcy-Forchheimer resistance remain fixed.
+
+  parameter: supply_velocity_m_s
+
+  # Short orchestration pilot, continuing from the validated 8.1 s state.
+  end_time: 8.2
+
+  # Preserve at least 4 GiB of free disk space.
+  reserve_gib: 4.0
+
+  variants:
+    - id: baseline
+      value_m_s: 0.5
+
+    - id: low_velocity
+      value_m_s: 0.4
+
+    - id: high_velocity
+      value_m_s: 0.6

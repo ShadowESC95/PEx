@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/PEx/field.schema.json",
+  "title": "PEx field metadata",
+  "type": "object",
+  "required": [
+    "name",
+    "quantity",
+    "rank",
+    "association",
+    "unit",
+    "mesh_id",
+    "coordinate_frame",
+    "time_value",
+    "source_solver",
+    "source_field"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "rank": {
+      "enum": [
+        "scalar",
+        "vector",
+        "tensor2",
+        "tensor3"
+      ]
+    },
+    "association": {
+      "enum": [
+        "node",
+        "cell",
+        "face",
+        "integration_point"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "mesh_id": {
+      "type": "string"
+    },
+    "region_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coordinate_frame": {
+      "type": "string"
+    },
+    "time_value": {
+      "type": "number"
+    },
+    "source_solver": {
+      "type": "string"
+    },
+    "source_field": {
+      "type": "string"
+    },
+    "components": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mapping": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

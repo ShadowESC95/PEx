@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dimension": 3,
+  "global_size_m": 0.25,
+  "minimum_size_m": 0.025,
+  "curvature_elements_per_circle": 24,
+  "algorithm_2d": 6,
+  "algorithm_3d": 10,
+  "optimize": true,
+  "optimize_netgen": false,
+  "refinements": [
+    {
+      "id": "8266a859-ad90-4c34-a702-0270dde480ec",
+      "name": "Fan actuator local refinement",
+      "xmin_m": 8.55,
+      "ymin_m": 0.35,
+      "zmin_m": 2.05,
+      "xmax_m": 9.45,
+      "ymax_m": 1.15,
+      "zmax_m": 2.95,
+      "target_size_m": 0.075,
+      "transition_thickness_m": 0.15,
+      "reason": "Improve cylindrical actuator surface resolution and local tetrahedral quality."
+    }
+  ],
+  "requested_boundary_layers": 3,
+  "first_layer_height_m": 0.003,
+  "layer_growth_rate": 1.2,
+  "target_y_plus": null,
+  "boundary_layer_status": "intent_only_not_generated",
+  "quality_targets": {
+    "maximum_non_orthogonality_deg": 65.0,
+    "maximum_skewness": 4.0
+  }
+}
