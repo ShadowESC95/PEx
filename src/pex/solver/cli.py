@@ -103,7 +103,7 @@ def check(project: Path = typer.Argument(..., exists=True, file_okay=False)) -> 
     typer.echo(f"Selected adapter: {compatibility.get('display_name', compatibility['adapter_id'])}")
     typer.echo(f"Native capability candidates: {', '.join(compatibility.get('native_capability_candidates', [])) or '(none)'}")
     typer.echo(f"Not declared natively: {', '.join(compatibility.get('not_declared_natively', [])) or '(none)'}")
-    typer.echo(f"PEx canonical mappings missing: {', '.join(compatibility.get('canonical_physics_not_mapped_by_pie', [])) or '(none)'}")
+    typer.echo(f"PEx canonical mappings missing: {', '.join(compatibility.get('canonical_physics_not_mapped_by_pex', [])) or '(none)'}")
     typer.echo(f"PEx integration status: {compatibility.get('integration_status')}")
     typer.echo(f"Solver input generation ready: {compatibility.get('solver_input_generation_ready')}")
     typer.echo(compatibility.get("warning", ""))

@@ -41,12 +41,12 @@ coordinate_frame:
 assets:
   - id: test-case
     kind: solver_case
-    path: '${PIE_TEST_UNSET}'
+    path: '${PEX_TEST_UNSET}'
     read_only: true
 studies: []
 """)
 
-    os.environ.pop("PIE_TEST_UNSET", None)
+    os.environ.pop("PEX_TEST_UNSET", None)
 
     with pytest.raises(ProjectError):
         load_project(manifest)

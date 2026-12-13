@@ -23,7 +23,7 @@ app = typer.Typer(
 
 def _slug(value: str) -> str:
     value = re.sub(r"[^A-Za-z0-9._-]+", "-", value.strip()).strip("-.")
-    return value or "pie-engineering-project"
+    return value or "pex-engineering-project"
 
 
 def _prompt_text(label: str, default: str = "") -> str:

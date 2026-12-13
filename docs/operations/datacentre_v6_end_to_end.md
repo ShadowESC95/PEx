@@ -23,26 +23,11 @@ The workflow connects the Data Centre v6 project to the existing PEx project, mo
 
 The 10 × 3 × 5 m room, six 1.92 m³ rack zones, 1,000 W/rack source-register values and named inlet/return patches are imported as source-derived information. The rack STL files retained from v4/v5 are historical references and must not be used to replace missing v6 CAD surfaces.
 
-## 2. Install the workflow patch
+## 2. Check the installation
 
-Extract the PEx Data Centre workflow patch, then from the extracted directory run:
-
-```bash
-python3 apply_pex_workflow_patch.py --target ~/Desktop/PEx --dry-run
-python3 apply_pex_workflow_patch.py --target ~/Desktop/PEx --apply
-```
-
-The dry run does not write files. The apply operation creates per-file backups beneath:
-
-```text
-~/Desktop/PEx/archive/patch-backups/
-```
-
-Then update the editable package metadata and run tests:
+The workflow is part of PEx; install PEx as described in the [README](../../README.md#install), then:
 
 ```bash
-cd ~/Desktop/PEx
-.venv/bin/python -m pip install -e ".[ui,dev]"
 .venv/bin/python -m pytest -q
 .venv/bin/pex datacentre --help
 ```

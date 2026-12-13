@@ -52,7 +52,7 @@ Open the existing Engineering Model Studio and choose **3D Geometry Workbench…
 - `named_selections[]` with entity dimension, geometry IDs, semantic subentity labels, selection method and notes;
 - `boundaries[].named_selection_ids[]` to link a physical boundary to selected surfaces.
 
-Existing schema v1 projects remain readable. The first save after loading migrates the sidecar to schema v2, adding empty selection arrays as defaults. The workspace document, existing solver cases, simulation runs, meshes and results are not changed by the installer.
+Existing schema v1 projects remain readable. The first save after loading migrates the sidecar to schema v2, adding empty selection arrays as defaults. The workspace document, existing solver cases, simulation runs, meshes and results are not changed.
 
 ## Verification
 

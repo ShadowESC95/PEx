@@ -1,9 +1,14 @@
 # PEx portable configuration example.
-# Copy this file to your OS-specific PEx user configuration directory.
+# Copy this file to your PEx user configuration file:
+#   Linux:   ~/.config/pex/config.toml  (or $XDG_CONFIG_HOME/pex/config.toml)
+#   macOS:   ~/Library/Application Support/pex/config.toml
+#   Windows: %APPDATA%\pex\config.toml
+# Set PEX_CONFIG to use a different file. PEX_EXECUTABLE_<TOOL> and
+# PEX_MPI_<SOLVER> environment variables override the values below.
 
 [environment]
-# Set paths using the current user's home directory.
-# PHYSICS_GUIDANCE_ROOT = "${HOME}/path/to/physics-guidance-main"
+# Environment variables to set for PEx (existing values win).
+# DATA_CENTRE_V6_CASE = "${HOME}/path/to/ventilated_room_v6_porous_racks"
 
 [executables]
 # Set an explicit executable only when automatic detection fails.

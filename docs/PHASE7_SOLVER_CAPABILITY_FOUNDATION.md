@@ -50,7 +50,7 @@ A solver profile includes:
 - mesh and parallel notes;
 - sources and explicit limitations.
 
-In this release, the `pie_verified_canonical_mappings` lists are empty. Therefore the compatibility report never labels canonical engineering-model export as ready. This is intentional: the existing OpenFOAM adapter operates on prepared cases and is not yet a general mapping from arbitrary `engineering-model.json` inputs.
+In this release, the `pex_verified_canonical_mappings` lists are empty. Therefore the compatibility report never labels canonical engineering-model export as ready. This is intentional: the existing OpenFOAM adapter operates on prepared cases and is not yet a general mapping from arbitrary `engineering-model.json` inputs.
 
 ## 5. Adapter contract planned for the next implementation increment
 
@@ -87,7 +87,7 @@ Before a solver adapter can claim a canonical physics mapping:
 7. Reference benchmark outputs are compared using tolerances and quantity-of-interest checks.
 8. The adapter reports the exact solver build, environment and mesh generation path.
 
-Only after those gates pass should the relevant model/formulation appear in `pie_verified_canonical_mappings`.
+Only after those gates pass should the relevant model/formulation appear in `pex_verified_canonical_mappings`.
 
 ## 7. preCICE as a coupling backend
 

@@ -382,5 +382,5 @@ def studio(project: Path = typer.Argument(..., exists=True, file_okay=False)) ->
     dialog.show()
     app_qt.exec()
 
-from pex.model.geometry_cli import app as _pie_geometry_app
-app.add_typer(_pie_geometry_app, name="geometry")
+from pex.model.geometry_cli import app as _geometry_app
+app.add_typer(_geometry_app, name="geometry")

@@ -51,15 +51,6 @@ def load_local_environment(root: Path) -> None:
             value = value.strip().strip('"').strip("'")
             os.environ.setdefault(key.strip(), value)
 
-    # Default to the existing reference case location.
-    guidance_root = os.getenv("PHYSICS_GUIDANCE_ROOT")
-
-    if guidance_root and not os.getenv("DATA_CENTRE_V6_CASE"):
-        os.environ["DATA_CENTRE_V6_CASE"] = str(
-            Path(guidance_root)
-            / "CFD/DATA_CENTRE/variants/ventilated_room_v6_porous_racks"
-        )
-
 
 def expand_variables(value: str) -> str:
     def replace(match):

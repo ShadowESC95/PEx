@@ -85,11 +85,7 @@ study:
         load_velocity_study(study_file)
 
 
-def test_activate_engineering_measurements(tmp_path):
-    from pex.adapters.openfoam.parametric import (
-        activate_engineering_measurements,
-    )
-
+def _instrumentable_system(tmp_path):
     system = tmp_path / "system"
     system.mkdir()
 
@@ -160,6 +156,64 @@ rack{rack}_{face}Flux
         foam_header + "\n".join(directional_blocks)
     )
 
+    return system
+
+
+def test_activate_engineering_measurements(tmp_path):
+    from pex.adapters.openfoam.parametric import (
+        activate_engineering_measurements,
+    )
+
+    system = _instrumentable_system(tmp_path)
+    enabled = activate_engineering_measurements(system)
+
+    assert enabled == [
+        "functions.pexRackMetrics",
+        "functions.pexThermalBoundary",
+        "functions.pexRackPhiCV",
+        "functions.pexRackPhiDirectional",
+    ]
+
+    rack_text = (system / "functions.pexRackMetrics").read_text()
+    assert rack_text.count("fields (U T p p_rgh);") == 6
+
+    thermal_text = (
+        system / "functions.pexThermalBoundary"
+    ).read_text()
+    assert "supplyThermalFlux" in thermal_text
+    assert not thermal_text.startswith("FoamFile")
+
+    control_text = (system / "controlDict").read_text()
+    assert '#include "functions.pexRackMetrics"' in control_text
+    assert '#include "functions.pexThermalBoundary"' in control_text
+    assert '#include "functions.pexRackPhiCV"' in control_text
+    assert '#include "functions.pexRackPhiDirectional"' in control_text
+
+    assert (
+        system / "functions.pexRackPhiCV"
+    ).read_text().count("type surfaceFieldValue;") == 6
+
+    assert (
+        system / "functions.pexRackPhiDirectional"
+    ).read_text().count("type surfaceFieldValue;") == 36
+
+
+def test_activation_reuses_dictionaries_from_a_previously_instrumented_case(tmp_path):
+    from pex.adapters.openfoam.parametric import (
+        activate_engineering_measurements,
+    )
+
+    system = _instrumentable_system(tmp_path)
+    activate_engineering_measurements(system)
+    # Recreate a case instrumented by an earlier release (former file names).
+    control = system / "controlDict"
+    control_text = control.read_text()
+    for path in sorted(system.glob("functions.pex*")):
+        former = "functions.pie" + path.name.removeprefix("functions.pex")
+        path.rename(system / former)
+        control_text = control_text.replace(f'"{path.name}"', f'"{former}"')
+    control.write_text(control_text)
+
     enabled = activate_engineering_measurements(system)
 
     assert enabled == [
@@ -168,26 +222,5 @@ rack{rack}_{face}Flux
         "functions.pieRackPhiCV",
         "functions.pieRackPhiDirectional",
     ]
-
-    rack_text = (system / "functions.pieRackMetrics").read_text()
-    assert rack_text.count("fields (U T p p_rgh);") == 6
-
-    thermal_text = (
-        system / "functions.pieThermalBoundary"
-    ).read_text()
-    assert "supplyThermalFlux" in thermal_text
-    assert not thermal_text.startswith("FoamFile")
-
-    control_text = (system / "controlDict").read_text()
-    assert '#include "functions.pieRackMetrics"' in control_text
-    assert '#include "functions.pieThermalBoundary"' in control_text
-    assert '#include "functions.pieRackPhiCV"' in control_text
-    assert '#include "functions.pieRackPhiDirectional"' in control_text
-
-    assert (
-        system / "functions.pieRackPhiCV"
-    ).read_text().count("type surfaceFieldValue;") == 6
-
-    assert (
-        system / "functions.pieRackPhiDirectional"
-    ).read_text().count("type surfaceFieldValue;") == 36
+    assert not list(system.glob("functions.pex*"))
+    assert control.read_text() == control_text

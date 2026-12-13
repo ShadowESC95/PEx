@@ -20,4 +20,4 @@ def test_user_configuration_path():
     path = user_config_path()
 
     assert path.name == "config.toml"
-    assert path.parent.name == "pie"
+    assert path.parent.name == "pex"

@@ -116,10 +116,10 @@ def test_implicit_coupling_requires_data_exchange():
     assert edge.scheme == "serial_implicit"
 
 
-def test_solver_compatibility_distinguishes_native_from_pie_mapping():
+def test_solver_compatibility_distinguishes_native_from_pex_mapping():
     report = compatibility_summary("elmer-fem", ["heat_transfer", "structural_mechanics"])
     assert report["native_capability_candidates"] == ["heat_transfer", "structural_mechanics"]
-    assert report["canonical_physics_not_mapped_by_pie"] == ["heat_transfer", "structural_mechanics"]
+    assert report["canonical_physics_not_mapped_by_pex"] == ["heat_transfer", "structural_mechanics"]
     assert report["solver_input_generation_ready"] is False
 
 

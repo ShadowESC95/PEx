@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 WORKSPACE_FILENAME = "pex-workspace.json"
-LEGACY_WORKSPACE_FILENAME = "pie-workspace.json"
 SCHEMA_VERSION = 1
 
 def utc_now() -> str:
@@ -77,10 +76,6 @@ class ProjectWorkspace:
     @classmethod
     def open(cls, root: Path) -> "ProjectWorkspace":
         root = Path(root).expanduser().resolve(); file = root / WORKSPACE_FILENAME
-        if not file.is_file():
-            legacy_file = root / LEGACY_WORKSPACE_FILENAME
-            if legacy_file.is_file():
-                file = legacy_file
         if not file.is_file(): raise WorkspaceError(f"No {WORKSPACE_FILENAME} found in {root}")
         try: document = json.loads(file.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc: raise WorkspaceError(f"Cannot read workspace: {exc}") from exc
@@ -93,7 +88,7 @@ class ProjectWorkspace:
         payload = json.dumps(self.document, indent=2, ensure_ascii=False, allow_nan=False)
         tmp_name = None
         try:
-            with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.root, prefix=".pie-workspace.", suffix=".tmp", delete=False) as handle:
+            with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.root, prefix=".pex-workspace.", suffix=".tmp", delete=False) as handle:
                 tmp_name = handle.name; handle.write(payload); handle.flush(); os.fsync(handle.fileno())
             os.replace(tmp_name, self.file)
         except OSError as exc:

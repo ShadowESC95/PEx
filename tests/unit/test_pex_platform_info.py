@@ -42,7 +42,7 @@ def test_detect_tools_finds_foamrun_under_wm_project_dir(tmp_path: Path, monkeyp
 
     monkeypatch.setenv("WM_PROJECT_DIR", str(root))
     monkeypatch.delenv("FOAM_APPBIN", raising=False)
-    monkeypatch.setenv("PIE_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.setenv("PEX_CONFIG", str(tmp_path / "missing-config.toml"))
     monkeypatch.setattr("pex.core.platform_info.shutil.which", lambda _name: None)
 
     tools = detect_tools()

@@ -258,8 +258,8 @@ def validate_physics_project(root: Path, config: PhysicsProjectConfig | None = N
         compatibility = compatibility_summary(selection.adapter_id, enabled_keys)
         if compatibility["not_declared_natively"]:
             findings.append(Finding("warning", "SOLVER_NATIVE_CAPABILITY_GAP", "solver/adapter", "Selected solver catalogue does not declare all selected physics: " + ", ".join(compatibility["not_declared_natively"]), "Select an adapter with suitable native capabilities or revise the physics definition."))
-        if compatibility["canonical_physics_not_mapped_by_pie"]:
-            findings.append(Finding("info", "CANONICAL_MAPPING_NOT_IMPLEMENTED", "solver/adapter", "PEx does not yet have canonical model-to-solver mappings for: " + ", ".join(compatibility["canonical_physics_not_mapped_by_pie"]), "Review the adapter capability mapping before attempting solver handoff. No solver input is generated."))
+        if compatibility["canonical_physics_not_mapped_by_pex"]:
+            findings.append(Finding("info", "CANONICAL_MAPPING_NOT_IMPLEMENTED", "solver/adapter", "PEx does not yet have canonical model-to-solver mappings for: " + ", ".join(compatibility["canonical_physics_not_mapped_by_pex"]), "Review the adapter capability mapping before attempting solver handoff. No solver input is generated."))
     except KeyError as exc:
         adapter = None
         compatibility = {"adapter_id": selection.adapter_id, "solver_input_generation_ready": False, "warning": str(exc)}

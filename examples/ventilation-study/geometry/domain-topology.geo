@@ -1,7 +1,7 @@
-// P.I.E parametric geometry export
+// PEx parametric geometry export
 // OpenCASCADE solids from the solver-neutral engineering model.
 // Review geometry, Boolean interfaces and physical groups before meshing.
-// Child geometry is conformally fragmented by the P.I.E topology recipe below.
+// Child geometry is conformally fragmented by the PEx topology recipe below.
 SetFactory("OpenCASCADE");
 Geometry.OCCBoundsUseStl = 1;
 Mesh.MeshSizeMin = 0.025;
@@ -14,37 +14,37 @@ Box(2) = {2, 2, 0, 0.6, 1.2, 2}; // Server rack R01
 
 Cylinder(3) = {9, 0.5, 2.5, 0, 0.5, 0, 0.3}; // Supply fan F01
 
-// P.I.E conformal physical-domain topology recipe.
+// PEx conformal physical-domain topology recipe.
 // BooleanFragments creates conformal interfaces between the container and child subregions.
 // Physical volumes are assigned after fragmentation using child-volume bounding boxes.
 
-_pie_fragments[] = BooleanFragments{ Volume{1}; Delete; }{ Volume{2, 3}; Delete; };
-_pie_domain_1[] = Volume In BoundingBox {1.9999998, 1.9999998, -2e-07, 2.6000002, 3.2000002, 2.0000002}; // Server rack R01 [porous]
-_pie_domain_2[] = Volume In BoundingBox {8.69999994, 0.49999994, 2.19999994, 9.30000006, 1.00000006, 2.80000006}; // Supply fan F01 [actuator]
-_pie_background_fluid[] = Volume{:};
-_pie_background_fluid[] -= {_pie_domain_1[]};
-_pie_background_fluid[] -= {_pie_domain_2[]};
+_pex_fragments[] = BooleanFragments{ Volume{1}; Delete; }{ Volume{2, 3}; Delete; };
+_pex_domain_1[] = Volume In BoundingBox {1.9999998, 1.9999998, -2e-07, 2.6000002, 3.2000002, 2.0000002}; // Server rack R01 [porous]
+_pex_domain_2[] = Volume In BoundingBox {8.69999994, 0.49999994, 2.19999994, 9.30000006, 1.00000006, 2.80000006}; // Supply fan F01 [actuator]
+_pex_background_fluid[] = Volume{:};
+_pex_background_fluid[] -= {_pex_domain_1[]};
+_pex_background_fluid[] -= {_pex_domain_2[]};
 
-Physical Volume("Room air / free-fluid", 2000) = {_pie_background_fluid[]};
-Physical Volume("P.I.E CellZone / Porous / R01 porous cell zone", 2001) = {_pie_domain_1[]};
-Physical Volume("P.I.E CellZone / Actuator / Supply fan actuator zone", 2002) = {_pie_domain_2[]};
+Physical Volume("Room air / free-fluid", 2000) = {_pex_background_fluid[]};
+Physical Volume("PEx CellZone / Porous / R01 porous cell zone", 2001) = {_pex_domain_1[]};
+Physical Volume("PEx CellZone / Actuator / Supply fan actuator zone", 2002) = {_pex_domain_2[]};
 
-_pie_sel_3000_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, -1.8e-06, 18.0000018, 1.8e-06, 4.0000018};
-Physical Surface("Supply_Inlet", 3000) = {_pie_sel_3000_0()};
-_pie_sel_3001_0() = Surface In BoundingBox {-1.8e-06, 11.9999982, -1.8e-06, 18.0000018, 12.0000018, 4.0000018};
-Physical Surface("Exhaust_Outlet", 3001) = {_pie_sel_3001_0()};
-_pie_sel_3002_0() = Surface In BoundingBox {-1.2e-06, -1.2e-06, -1.2e-06, 1.2e-06, 12.0000012, 4.0000012};
-_pie_sel_3002_1() = Surface In BoundingBox {17.9999988, -1.2e-06, -1.2e-06, 18.0000012, 12.0000012, 4.0000012};
-Physical Surface("Side_Walls", 3002) = {_pie_sel_3002_0(), _pie_sel_3002_1()};
-_pie_sel_3003_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, -1.8e-06, 18.0000018, 12.0000018, 1.8e-06};
-Physical Surface("Floor", 3003) = {_pie_sel_3003_0()};
-_pie_sel_3004_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, 3.9999982, 18.0000018, 12.0000018, 4.0000018};
-Physical Surface("Ceiling", 3004) = {_pie_sel_3004_0()};
+_pex_sel_3000_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, -1.8e-06, 18.0000018, 1.8e-06, 4.0000018};
+Physical Surface("Supply_Inlet", 3000) = {_pex_sel_3000_0()};
+_pex_sel_3001_0() = Surface In BoundingBox {-1.8e-06, 11.9999982, -1.8e-06, 18.0000018, 12.0000018, 4.0000018};
+Physical Surface("Exhaust_Outlet", 3001) = {_pex_sel_3001_0()};
+_pex_sel_3002_0() = Surface In BoundingBox {-1.2e-06, -1.2e-06, -1.2e-06, 1.2e-06, 12.0000012, 4.0000012};
+_pex_sel_3002_1() = Surface In BoundingBox {17.9999988, -1.2e-06, -1.2e-06, 18.0000012, 12.0000012, 4.0000012};
+Physical Surface("Side_Walls", 3002) = {_pex_sel_3002_0(), _pex_sel_3002_1()};
+_pex_sel_3003_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, -1.8e-06, 18.0000018, 12.0000018, 1.8e-06};
+Physical Surface("Floor", 3003) = {_pex_sel_3003_0()};
+_pex_sel_3004_0() = Surface In BoundingBox {-1.8e-06, -1.8e-06, 3.9999982, 18.0000018, 12.0000018, 4.0000018};
+Physical Surface("Ceiling", 3004) = {_pex_sel_3004_0()};
 // NOTE: R01 porous cell zone: internal fluid-zone transition; exported as a volume cell-zone group, not a boundary patch.
 // NOTE: Supply fan actuator zone: internal fluid-zone transition; exported as a volume cell-zone group, not a boundary patch.
 
 // Catch-all physical surface group; includes external and internal topology surfaces.
-Physical Surface("P.I.E / all topology surfaces", 4000) = {Surface{:}};
+Physical Surface("PEx / all topology surfaces", 4000) = {Surface{:}};
 
 Mesh.MeshSizeMin = 0.025;
 Mesh.MeshSizeMax = 0.25;
@@ -70,6 +70,6 @@ Field[1].Thickness = 0.15;
 Field[2] = Min;
 Field[2].FieldsList = {1};
 Background Field = 2;
-// P.I.E NOTE: boundary-layer intent is recorded but not generated by this 3D Gmsh tetrahedral workflow.
+// PEx NOTE: boundary-layer intent is recorded but not generated by this 3D Gmsh tetrahedral workflow.
 
 // Solver-specific patch/cellZone conversion and quality acceptance remain separate gates.

@@ -21,7 +21,6 @@ from .schema import (
 
 MODEL_FILENAME = "engineering-model.json"
 WORKSPACE_FILENAME = "pex-workspace.json"
-LEGACY_WORKSPACE_FILENAME = "pie-workspace.json"
 
 
 def ensure_desktop_workspace(root: Path, name: str, dimensions: tuple[float, float, float]) -> dict[str, Any]:
@@ -34,8 +33,6 @@ def ensure_desktop_workspace(root: Path, name: str, dimensions: tuple[float, flo
     root = Path(root).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     path = root / WORKSPACE_FILENAME
-    if not path.is_file() and (root / LEGACY_WORKSPACE_FILENAME).is_file():
-        path = root / LEGACY_WORKSPACE_FILENAME
     if path.is_file():
         try:
             value = json.loads(path.read_text(encoding="utf-8"))
@@ -66,7 +63,7 @@ def ensure_desktop_workspace(root: Path, name: str, dimensions: tuple[float, flo
     }
     tmp = None
     try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=root, prefix=".pie-workspace.", suffix=".tmp", delete=False) as handle:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=root, prefix=".pex-workspace.", suffix=".tmp", delete=False) as handle:
             tmp = handle.name
             handle.write(json.dumps(document, indent=2, ensure_ascii=False))
             handle.flush()

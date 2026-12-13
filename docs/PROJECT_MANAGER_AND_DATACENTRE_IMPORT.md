@@ -9,7 +9,7 @@
 
 `pex project detect PATH` classifies a selected folder as one of:
 
-- PEx workspace (including legacy `pie-workspace.json` workspaces)
+- PEx workspace (`pex-workspace.json`)
 - canonical engineering model without a PEx workspace marker
 - Data Centre engineering source with the geometry register and v6 OpenFOAM case
 - standalone OpenFOAM case
@@ -27,7 +27,7 @@ The detector inspects known markers and does not modify the selected folder.
 .venv/bin/pex project detect CFD/DATA_CENTRE
 
 # List recent projects and scan a directory for recognised projects
-.venv/bin/pex project list --root ~/Desktop/PEx
+.venv/bin/pex project list --root .
 
 # Show recent projects
 .venv/bin/pex project recent
@@ -116,44 +116,27 @@ The six rack boxes are explicitly marked as **derived analytic geometry from the
 
 The topology plan is created, and topology validation is run. With the supplied source case, geometry/topology checks can complete without errors, but warnings remain for missing porous resistance tensors and other unresolved physical inputs. **No Boolean fragmentation, new mesh, solver case generation or solver execution is performed by import. Solver handoff remains blocked pending engineering review.**
 
-## Applying the patch
+## Using it
 
-1. Extract the patch ZIP to a temporary folder, for example `~/Desktop/PEx_Project_Manager_Import_Patch`.
-2. Review this document and the included file list.
-3. Run the included patch installer in dry-run mode:
+1. Check how PEx classifies the source folder:
 
    ```bash
-   python3 apply_pex_patch.py --target ~/Desktop/PEx --dry-run
+   .venv/bin/pex project detect /path/to/DATA_CENTRE
    ```
 
-4. Apply after confirming the target is `~/Desktop/PEx`:
+2. Import the Data Centre project:
 
    ```bash
-   python3 apply_pex_patch.py --target ~/Desktop/PEx --apply
-   ```
-
-5. Run acceptance checks:
-
-   ```bash
-   cd ~/Desktop/PEx
-   .venv/bin/python -m pytest -q
-   .venv/bin/pex project --help
-   .venv/bin/pex project detect CFD/DATA_CENTRE
-   ```
-
-6. Import the Data Centre project:
-
-   ```bash
-   .venv/bin/pex project import-data-centre CFD/DATA_CENTRE \
+   .venv/bin/pex project import-data-centre /path/to/DATA_CENTRE \
      --destination projects/data-centre-v6
    ```
 
    The destination must be new or empty. The importer refuses a non-empty destination.
 
-7. Launch the desktop and use **Detect / import engineering project…** or open the created workspace:
+3. Launch the desktop and use **Detect / import engineering project…** or open the created workspace:
 
    ```bash
-   QT_STYLE_OVERRIDE=Fusion .venv/bin/python -m pex.gui
+   .venv/bin/pex-gui
    ```
 
 ## Acceptance status from the development bundle

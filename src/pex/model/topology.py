@@ -633,7 +633,7 @@ def _selection_surface_lines(model: EngineeringModel, active_ids: set[str], star
                 span = max(hi[i] - lo[i] for i in range(3))
                 eps = max(span * 1e-7, 1e-8)
                 bb = [lo[0]-eps, lo[1]-eps, lo[2]-eps, hi[0]+eps, hi[1]+eps, hi[2]+eps]
-                var = f"_pie_sel_{next_group}_{len(surface_vars)}"
+                var = f"_pex_sel_{next_group}_{len(surface_vars)}"
                 lines.append(f"{var}() = Surface In BoundingBox {{{', '.join(_fmt(x) for x in bb)}}};")
                 surface_vars.append(f"{var}()")
         if surface_vars:
@@ -691,7 +691,7 @@ def _solid_interface_surface_lines(
         span = max(hi[i] - lo[i] for i in range(3))
         eps = max(span * 1e-7, 1e-8)
         bb = [lo[0]-eps, lo[1]-eps, lo[2]-eps, hi[0]+eps, hi[1]+eps, hi[2]+eps]
-        var = f"_pie_solid_interface_{physical_tag}_{index}"
+        var = f"_pex_solid_interface_{physical_tag}_{index}"
         lines.append(f"{var}() = Surface In BoundingBox {{{', '.join(_fmt(x) for x in bb)}}};")
         selected.append(f"{var}()")
     if selected:
@@ -782,7 +782,7 @@ def export_topology_geo(project_root: Path, *, output: Path | None = None) -> Pa
         "regions": [],
         "named_selections": [],
     })
-    base_geo = root / "geometry" / "_pie_topology_primitives.geo"
+    base_geo = root / "geometry" / "_pex_topology_primitives.geo"
     export_gmsh_geo(export_model, base_geo)
     base_lines = base_geo.read_text(encoding="utf-8").splitlines()
     first_physical = next((i for i, line in enumerate(base_lines) if line.lstrip().startswith("Physical ")), len(base_lines))
@@ -804,29 +804,29 @@ def export_topology_geo(project_root: Path, *, output: Path | None = None) -> Pa
     ])
     if child_tags:
         lines.append(
-            f"_pie_fragments[] = BooleanFragments{{ Volume{{{container_tag}}}; Delete; }}"
+            f"_pex_fragments[] = BooleanFragments{{ Volume{{{container_tag}}}; Delete; }}"
             f"{{ Volume{{{', '.join(map(str, child_tags))}}}; Delete; }};"
         )
     else:
-        lines.append(f"_pie_fragments[] = {{Volume{{{container_tag}}}}};")
+        lines.append(f"_pex_fragments[] = {{Volume{{{container_tag}}}}};")
 
     all_children: list[tuple[DomainAssignment, Any]] = []
     role_arrays: dict[str, str] = {}
     next_physical = 2000
     for index, assignment in enumerate(child_assignments, start=1):
         obj = geometry_by_id[assignment.geometry_id]
-        arr = f"_pie_domain_{index}"
+        arr = f"_pex_domain_{index}"
         role_arrays[assignment.geometry_id] = arr
         bb = _child_bbox_geo(obj)
         lines.append(f"{arr}[] = Volume In BoundingBox {{{', '.join(_fmt(x) for x in bb)}}}; // {obj.name} [{assignment.role}]")
         all_children.append((assignment, obj))
-    lines.append("_pie_background_fluid[] = Volume{:};")
+    lines.append("_pex_background_fluid[] = Volume{:};")
     for assignment, obj in all_children:
-        lines.append(f"_pie_background_fluid[] -= {{{role_arrays[assignment.geometry_id]}[]}};")
+        lines.append(f"_pex_background_fluid[] -= {{{role_arrays[assignment.geometry_id]}[]}};")
     lines.append("")
 
     container_region = next(item for item in model.regions if item.id == plan.container_region_id)
-    lines.append(f"Physical Volume({_q(container_region.name + ' / free-fluid')}, {next_physical}) = {{_pie_background_fluid[]}};")
+    lines.append(f"Physical Volume({_q(container_region.name + ' / free-fluid')}, {next_physical}) = {{_pex_background_fluid[]}};")
     next_physical += 1
     interface_notes: list[str] = []
     container_bounds = _bounds(container)

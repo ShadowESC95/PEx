@@ -110,7 +110,7 @@ def inspect_project(path: Path = typer.Argument(..., exists=True, readable=True)
     root = Path(detection.detected_root)
     print(f"[bold cyan]{root.name}[/bold cyan]")
     print(f"Type: {detection.project_type} ({detection.confidence} confidence)")
-    for filename in ("pex-workspace.json", "pie-workspace.json", "engineering-model.json", "project.yaml"):
+    for filename in ("pex-workspace.json", "engineering-model.json", "project.yaml"):
         file = root / filename
         if file.is_file():
             print(f"[green]Present[/green] {filename} ({file.stat().st_size:,} bytes)")

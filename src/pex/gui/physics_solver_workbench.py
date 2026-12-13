@@ -373,7 +373,7 @@ class PhysicsSolverWorkbenchDialog(QDialog):
                 f"PEx integration: {profile.integration_status}",
                 "Native capability candidates: " + (", ".join(compatibility["native_capability_candidates"]) or "none"),
                 "Not declared natively: " + (", ".join(compatibility["not_declared_natively"]) or "none"),
-                "PEx canonical mappings missing: " + (", ".join(compatibility["canonical_physics_not_mapped_by_pie"]) or "none"),
+                "PEx canonical mappings missing: " + (", ".join(compatibility["canonical_physics_not_mapped_by_pex"]) or "none"),
                 "",
                 "IMPORTANT LIMITS",
                 *["• " + x for x in profile.important_limits],

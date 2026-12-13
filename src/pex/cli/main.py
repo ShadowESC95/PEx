@@ -480,10 +480,10 @@ def openfoam_run(
 
 
 # Shared guided workflow used by both the PEx terminal and desktop UI.
-from pex.workflow.guided_cli import app as _pie_guide_app
-app.add_typer(_pie_guide_app, name="guide")
-from pex.model.cli import app as _pie_model_app
-app.add_typer(_pie_model_app, name="model")
+from pex.workflow.guided_cli import app as _guide_app
+app.add_typer(_guide_app, name="guide")
+from pex.model.cli import app as _model_app
+app.add_typer(_model_app, name="model")
 
 # PEx Phase 4.1/5 CAD and meshing command groups.
 from pex.model.cad_cli import app as cad_app
@@ -491,16 +491,16 @@ from pex.model.mesh_cli import app as mesh_app
 app.add_typer(cad_app, name="cad")
 app.add_typer(mesh_app, name="mesh")
 
-from pex.physics.cli import app as _pie_physics_app
-from pex.solver.cli import app as _pie_solver_app
-app.add_typer(_pie_physics_app, name="physics")
-app.add_typer(_pie_solver_app, name="solver")
+from pex.physics.cli import app as _physics_app
+from pex.solver.cli import app as _solver_app
+app.add_typer(_physics_app, name="physics")
+app.add_typer(_solver_app, name="solver")
 
-from pex.workflow.preparation_cli import app as _pie_preparation_app
-app.add_typer(_pie_preparation_app, name="prepare")
+from pex.workflow.preparation_cli import app as _preparation_app
+app.add_typer(_preparation_app, name="prepare")
 
-from pex.model.topology_cli import app as _pie_topology_app
-app.add_typer(_pie_topology_app, name="topology")
+from pex.model.topology_cli import app as _topology_app
+app.add_typer(_topology_app, name="topology")
 
 # Shared Project Manager services: discovery, recent projects and engineering import.
 from pex.projects.cli import app as _pex_project_app

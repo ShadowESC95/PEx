@@ -341,10 +341,10 @@ def activate_engineering_measurements(system: Path) -> list[str]:
     system = Path(system)
 
     sources = {
-        "functions.allRackMetrics": "functions.pieRackMetrics",
-        "functions.thermalBoundary": "functions.pieThermalBoundary",
-        "functions.rackPhiCV": "functions.pieRackPhiCV",
-        "functions.rackPhiDirectional": "functions.pieRackPhiDirectional",
+        "functions.allRackMetrics": "functions.pexRackMetrics",
+        "functions.thermalBoundary": "functions.pexThermalBoundary",
+        "functions.rackPhiCV": "functions.pexRackPhiCV",
+        "functions.rackPhiDirectional": "functions.pexRackPhiDirectional",
     }
     control_dict = system / "controlDict"
 
@@ -415,6 +415,19 @@ def activate_engineering_measurements(system: Path) -> list[str]:
                 )
 
         output_texts[output_name] = content
+
+    # Cases instrumented by earlier PEx releases hold the same dictionaries
+    # under a "functions.pie*" name. Keep using that name in such a case so a
+    # restart does not include each function object twice.
+    existing_control = control_dict.read_text(encoding="utf-8")
+
+    def _name_in_case(name: str) -> str:
+        former = "functions.pie" + name.removeprefix("functions.pex")
+        if (system / former).is_file() and f'#include "{former}"' in existing_control:
+            return former
+        return name
+
+    output_texts = {_name_in_case(name): text for name, text in output_texts.items()}
 
     # Validate any existing output before writing anything.
     for output_name, content in output_texts.items():

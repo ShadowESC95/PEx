@@ -158,7 +158,7 @@ def review_project(
     # Identify and parse all available project records. PEx can progressively
     # enrich a workspace, so an absent optional record is a warning rather
     # than a false declaration that the project is invalid.
-    workspace_file = next((root / name for name in ("pex-workspace.json", "pie-workspace.json") if (root / name).is_file()), None)
+    workspace_file = root / "pex-workspace.json" if (root / "pex-workspace.json").is_file() else None
     if workspace_file:
         project_format.append(workspace_file.name)
         try:

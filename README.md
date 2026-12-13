@@ -42,6 +42,10 @@ python3 -m venv .venv
 cp .env.local.example .env.local   # optional: local solver-case paths
 ```
 
+If `pex probe` cannot find a tool, set its path in `~/.config/pex/config.toml`
+(copy `config/pex.example.toml`), or set `PEX_EXECUTABLE_<TOOL>`, for example
+`PEX_EXECUTABLE_FREECAD`.
+
 ## Run
 
 ```bash

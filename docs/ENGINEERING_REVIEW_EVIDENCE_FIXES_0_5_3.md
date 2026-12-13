@@ -46,17 +46,9 @@ No canonical-model-to-OpenFOAM mapping capability is added in this release. The 
 - `docs/ENGINEERING_REVIEW_EVIDENCE_FIXES_0_5_3.md` (new)
 - `pyproject.toml` (version 0.5.3)
 
-## Install
-
-From the extracted update directory:
+## Verify
 
 ```bash
-python3 apply_update.py --target ~/Desktop/PEx --dry-run
-python3 apply_update.py --target ~/Desktop/PEx --apply
-cd ~/Desktop/PEx
-.venv/bin/python -m pip install -e ".[ui,dev]" --no-deps
 .venv/bin/python -m compileall -q src/pex
-QT_QPA_PLATFORM=offscreen QT_STYLE_OVERRIDE=Fusion .venv/bin/python -m pytest -q
+QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q
 ```
-
-The installer backs up every replaced file under `archive/patch-backups/` and does not change project data.

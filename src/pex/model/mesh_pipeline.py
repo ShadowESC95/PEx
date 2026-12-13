@@ -164,7 +164,7 @@ def build_mesh_geo(
     out.parent.mkdir(parents=True, exist_ok=True)
 
     if source == "parametric":
-        base = root / "mesh" / "_pie_parametric_geometry.geo"
+        base = root / "mesh" / "_pex_parametric_geometry.geo"
         export_gmsh_geo(model, base)
         lines = base.read_text(encoding="utf-8").splitlines()
     elif source == "cad":

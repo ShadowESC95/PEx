@@ -15,7 +15,6 @@ from typing import Iterable
 
 
 NATIVE_WORKSPACE = "pex-workspace.json"
-LEGACY_WORKSPACE = "pie-workspace.json"
 SKIP_DIRS = {
     ".git", ".venv", "__pycache__", ".pytest_cache", "node_modules",
     "postProcessing", "processor0", "processor1", "processor2",
@@ -71,14 +70,13 @@ def detect_project(path: str | Path) -> ProjectDetection:
         raise FileNotFoundError(f"Project path does not exist or is not a directory: {selected}")
 
     signals: list[str] = []
-    if (selected / NATIVE_WORKSPACE).is_file() or (selected / LEGACY_WORKSPACE).is_file():
-        workspace = NATIVE_WORKSPACE if (selected / NATIVE_WORKSPACE).is_file() else LEGACY_WORKSPACE
-        signals.append(f"PEx workspace marker: {workspace}")
+    if (selected / NATIVE_WORKSPACE).is_file():
+        signals.append(f"PEx workspace marker: {NATIVE_WORKSPACE}")
         return ProjectDetection(str(path), str(selected), "pex_workspace", "high", tuple(signals), "Open this PEx workspace")
 
     if (selected / "engineering-model.json").is_file():
         signals.append("Canonical engineering-model.json")
-        if (selected / NATIVE_WORKSPACE).is_file() or (selected / LEGACY_WORKSPACE).is_file():
+        if (selected / NATIVE_WORKSPACE).is_file():
             return ProjectDetection(str(path), str(selected), "pex_workspace", "high", tuple(signals), "Open this PEx workspace")
         return ProjectDetection(str(path), str(selected), "engineering_model", "high", tuple(signals), "Review and associate this engineering model with a PEx workspace")
 

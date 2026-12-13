@@ -246,7 +246,7 @@ def export_gmsh_geo(model: EngineeringModel, output: Path) -> Path:
                 span = max(hi[i] - lo[i] for i in range(3))
                 eps = max(span * 1e-7, 1e-8)
                 bb = [lo[0]-eps, lo[1]-eps, lo[2]-eps, hi[0]+eps, hi[1]+eps, hi[2]+eps]
-                var = f"_pie_s{next_group}_{len(selected_surfaces)}"
+                var = f"_pex_s{next_group}_{len(selected_surfaces)}"
                 lines.append(f"{var}() = Surface In BoundingBox {{{', '.join(_fmt(x) for x in bb)}}};")
                 selected_surfaces.append(f"{var}()")
         if selected_surfaces:

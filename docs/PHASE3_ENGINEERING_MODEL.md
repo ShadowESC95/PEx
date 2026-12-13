@@ -22,13 +22,7 @@ Phase 3 establishes one typed, solver-neutral engineering model used by the term
 
 ## Install
 
-From the PEx repository root:
-
-```bash
-python /path/to/pie_phase3_engineering_model/install_phase3.py .
-```
-
-The installer backs up patched source files to `~/pie-phase3-backup-<timestamp>`. It adds files and integration points; it does not touch OpenFOAM/Elmer/Code_Saturne cases, run directories, meshes or result data. It does not reinstall the editable package.
+Part of PEx; install PEx as described in the [README](../README.md#install). The engineering-model commands do not touch OpenFOAM/Elmer/Code_Saturne cases, run directories, meshes or result data.
 
 ## Terminal
 

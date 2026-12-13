@@ -27,12 +27,10 @@ dist/
 # Machine-specific configuration (copy the *.example files instead)
 .env.local
 config/local_paths.env
-config/pie.local.toml
 config/path-aliases.json
 
 # Local history, backups and generated platform output
 archive/
-.pie_backups/
 *.bak
 *.bak_*
 *.backup

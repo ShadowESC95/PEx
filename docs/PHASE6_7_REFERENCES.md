@@ -34,4 +34,4 @@ Physical groups are named groups of geometric entities such as boundaries or mat
 
 ## Interpretation rule
 
-An upstream feature page is evidence of an upstream solver/library capability, not evidence that PEx already implements it. PEx capability status is recorded separately in `pie/solver/registry.py` and is intentionally conservative.
+An upstream feature page is evidence of an upstream solver/library capability, not evidence that PEx already implements it. PEx capability status is recorded separately in `src/pex/solver/registry.py` and is intentionally conservative.

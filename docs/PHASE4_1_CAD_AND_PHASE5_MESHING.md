@@ -109,16 +109,8 @@ A successful Gmsh `-check` means the mesh passed the consistency checks that Gms
 
 The current report leaves skewness, non-orthogonality, scaled Jacobian distribution and aspect-ratio distribution as `not_evaluated`. For OpenFOAM, use the relevant `checkMesh` workflow on the converted solver mesh. For Code_Saturne and Elmer, use their respective mesh/preprocessor checks and validate units, physical groups, orientation, supported element types and boundary mapping. No solver handoff is marked ready until physical regions/patches and adapter mapping have been reviewed.
 
-## Installation and rollback
+## Requirements
 
-```bash
-cd ~/Downloads
-unzip pie_phase41_5.zip
-cd ~/Desktop/physics-guidance-main/PEx
-python ~/Downloads/pie_phase41_5/install_phase41_5.py .
-.venv/bin/python -m pytest tests/unit -q
-```
-
-The installer creates a timestamped backup beside the repository. It changes source modules, a CLI registration module, the Model Studio entry point, tests and docs only. To roll back, restore the changed files from the printed backup directory.
+Part of PEx; install PEx as described in the [README](../README.md#install).
 
 Gmsh must be available on `PATH` or supplied using `--gmsh /path/to/gmsh`. The package does not automatically install a CAD kernel.

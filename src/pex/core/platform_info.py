@@ -13,7 +13,7 @@ import tomllib
 
 
 def user_config_path():
-    explicit = os.getenv("PIE_CONFIG")
+    explicit = os.getenv("PEX_CONFIG")
     if explicit:
         return Path(explicit).expanduser()
 
@@ -26,7 +26,7 @@ def user_config_path():
     else:
         base = Path(os.getenv("XDG_CONFIG_HOME", Path.home() / ".config"))
 
-    return base / "pie" / "config.toml"
+    return base / "pex" / "config.toml"
 
 
 def load_user_config():
@@ -333,7 +333,7 @@ def detect_tools():
     for name, (key, candidates) in TOOLS.items():
 
         override = (
-            os.getenv(f"PIE_EXECUTABLE_{key.upper()}")
+            os.getenv(f"PEX_EXECUTABLE_{key.upper()}")
             or executable_config.get(key)
         )
 
@@ -364,7 +364,7 @@ def detect_tools():
         ("MPI MPICH", "mpich", ["mpiexec.mpich"]),
     ]:
         override = (
-            os.getenv(f"PIE_MPI_{key.upper()}")
+            os.getenv(f"PEX_MPI_{key.upper()}")
             or mpi_config.get(key)
         )
 

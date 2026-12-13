@@ -126,16 +126,16 @@ The Phase 7.2 Boolean exporter operates on the canonical parametric box and cyli
 
 ## 9. Project safety
 
-The installer does not touch user projects. Topology commands write only under the named project:
+Topology commands write only under the named project:
 
 ```text
 geometry/domain-topology.json
 geometry/domain-topology.geo
-geometry/_pie_topology_primitives.geo
+geometry/_pex_topology_primitives.geo
 reports/domain-topology-report.json
 reports/domain-topology-readiness.json
 mesh/domain-topology.msh
 mesh/domain-topology-report.json
 ```
 
-Existing source CFD cases and previous run directories are not modified by the installer or these project-local topology operations.
+Existing source CFD cases and previous run directories are not modified by these project-local topology operations.
