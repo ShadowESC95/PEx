@@ -29,7 +29,6 @@ data-centre-v6-reference = "pex.projects.review_plugins.datacentre_v6:review_dat
 [project.scripts]
 pex = "pex.cli.main:app"
 
-pie = "pex.cli.main:app"  # temporary compatibility alias
 
 [project.gui-scripts]
 pex-gui = "pex.gui.app:main"

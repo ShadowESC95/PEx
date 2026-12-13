@@ -1104,12 +1104,10 @@ class MainWindow(QMainWindow):
         candidates = [
             repo_root / ".venv" / "bin" / "pex",
             repo_root / ".venv" / "Scripts" / "pex.exe",
-            repo_root / ".venv" / "bin" / "pie",  # temporary compatibility alias
-            repo_root / ".venv" / "Scripts" / "pie.exe",
         ]
         for candidate in candidates:
             if candidate.is_file(): return str(candidate), repo_root
-        found = shutil.which("pex") or shutil.which("pie")
+        found = shutil.which("pex")
         return (found, Path.cwd()) if found else (None, None)
 
     def _run_cli(self, args: list[str]) -> None:

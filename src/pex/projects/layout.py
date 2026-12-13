@@ -6,7 +6,6 @@ artifacts live below ``projects/<project-name>/`` and are grouped by discipline.
 """
 from __future__ import annotations
 
-from collections import Counter
 from datetime import datetime, timezone
 import json
 import os
@@ -73,18 +72,6 @@ TEMPLATE_LABELS = {
     "acoustics": "Acoustics",
     "multiphysics": "Multiphysics (all discipline areas)",
 }
-
-PLATFORM_ROOT_CATEGORIES = {
-    "platform": {"src", "tests", "docs", "schemas", "config", "plugins", "tools"},
-    "managed_projects": {"projects"},
-    "examples_and_templates": {"examples", "templates"},
-    "preserved_archive": {"archive"},
-    "legacy_discipline_stores": {"CFD", "CAD", "BIM", "THERM", "MECH", "ELEC", "EM", "CHEM", "PF", "diffusion", "experiment", "foam", "validation", "FDS"},
-    "research_resources": {"research", "research_docs", "research_scripts"},
-    "runtime_and_shared_outputs": {"runs", "reports", "logs", "workspaces", "external"},
-    "local_environment_and_test_caches": {".venv", ".tox", ".pytest_cache", ".mypy_cache", ".ruff_cache"},
-}
-
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -265,117 +252,3 @@ def render_project_tree(root: str | Path, *, depth: int = 3, show_files: bool = 
 
     visit(project_root, "", 0)
     return "\n".join(lines)
-
-
-def _root_category(name: str) -> str:
-    for category, names in PLATFORM_ROOT_CATEGORIES.items():
-        if name in names:
-            return category
-    return "unclassified_review_before_moving"
-
-
-def audit_platform_tree(root: str | Path) -> dict[str, Any]:
-    """Inventory a PEx root; classify top-level stores but never alter files."""
-    base = Path(root).expanduser().resolve()
-    if not base.is_dir():
-        raise ValueError(f"PEx root does not exist: {base}")
-    rows: dict[str, dict[str, Any]] = {}
-    total_dirs = total_files = total_symlinks = total_bytes = 0
-    extensions: Counter[str] = Counter()
-    errors: list[str] = []
-
-    def record_walk_error(exc: OSError) -> None:
-        errors.append(str(exc))
-
-    for current, dirnames, filenames in os.walk(base, topdown=True, followlinks=False, onerror=record_walk_error):
-        current_path = Path(current)
-        rel = current_path.relative_to(base)
-        top = rel.parts[0] if rel.parts else "(root files)"
-        row = rows.setdefault(top, {"category": "root_files" if top == "(root files)" else _root_category(top), "directories": 0, "files": 0, "symlinks": 0, "logical_bytes": 0})
-        # Do not recurse into the VCS internals; all other directories are included
-        # so the totals can be compared with `tree` output on the user's machine.
-        if ".git" in dirnames:
-            dirnames.remove(".git")
-        symlink_dirs = [name for name in dirnames if (current_path / name).is_symlink()]
-        if symlink_dirs:
-            for name in symlink_dirs:
-                dirnames.remove(name)
-            total_symlinks += len(symlink_dirs)
-            row["symlinks"] += len(symlink_dirs)
-        total_dirs += len(dirnames)
-        row["directories"] += len(dirnames)
-        for name in filenames:
-            item = current_path / name
-            try:
-                info = item.lstat()
-            except OSError as exc:
-                errors.append(f"{item}: {exc}")
-                continue
-            if item.is_symlink():
-                total_symlinks += 1
-                row["symlinks"] += 1
-                continue
-            if item.is_file():
-                size = info.st_size
-                total_files += 1
-                total_bytes += size
-                row["files"] += 1
-                row["logical_bytes"] += size
-                suffix = item.suffix.lower() or "[no extension]"
-                extensions[suffix] += 1
-
-    # Count root-level files, which os.walk includes in the first iteration.
-    summary_rows = [
-        {"path": name, **values}
-        for name, values in sorted(rows.items(), key=lambda pair: pair[0].casefold())
-    ]
-    return {
-        "root": str(base),
-        "generated_utc": _utc_now(),
-        "directories": total_dirs,
-        "files": total_files,
-        "symlinks": total_symlinks,
-        "logical_bytes": total_bytes,
-        "top_level": summary_rows,
-        "extensions": extensions.most_common(20),
-        "scan_errors": errors,
-        "policy": "Read-only inventory. Classification is advisory; no files or directories are moved.",
-    }
-
-
-def write_tree_audit(report: dict[str, Any], output_dir: str | Path) -> tuple[Path, Path]:
-    out = Path(output_dir).expanduser().resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    json_path = out / "project-tree-audit.json"
-    markdown_path = out / "project-tree-audit.md"
-    _atomic_json(json_path, report)
-    lines = [
-        "# PEx project-tree audit",
-        "",
-        f"- Root: `{report['root']}`",
-        f"- Directories: **{report['directories']:,}**",
-        f"- Files: **{report['files']:,}**",
-        f"- Symlinks: **{report['symlinks']:,}**",
-        f"- Logical file size: **{report['logical_bytes'] / (1024**3):.2f} GiB**",
-        "",
-        "## Top-level directory inventory",
-        "",
-        "| Area | Classification | Directories below it | Files | Logical size |",
-        "|---|---|---:|---:|---:|",
-    ]
-    for item in report["top_level"]:
-        lines.append(f"| `{item['path']}` | {item['category']} | {item['directories']:,} | {item['files']:,} | {item['logical_bytes'] / (1024**3):.2f} GiB |")
-    lines += [
-        "",
-        "## Suggested interpretation",
-        "",
-        "- `platform` contains maintained PEx application code, tests, schemas and documentation.",
-        "- `managed_projects` should become the normal home for all new engineering projects, each with its own CAD/CFD/THERM/MECH/ELEC areas as needed.",
-        "- `legacy_discipline_stores` are preserved source/research stores. Assign their contents to named projects before relocating anything.",
-        "- `runtime_and_shared_outputs` should be reviewed for project ownership; new solver runs should live inside their owning project and discipline.",
-        "- `unclassified_review_before_moving` requires manual review; do not bulk-move by folder name alone.",
-        "",
-        "No files were moved, renamed or deleted by this audit.",
-    ]
-    markdown_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return json_path, markdown_path

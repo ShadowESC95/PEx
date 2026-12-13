@@ -8,11 +8,9 @@ import pytest
 from pex.gui.workspace import ProjectWorkspace
 from pex.projects.layout import (
     apply_project_layout,
-    audit_platform_tree,
     normalise_template,
     project_layout_paths,
     render_project_tree,
-    write_tree_audit,
 )
 
 
@@ -111,35 +109,6 @@ def test_project_tree_is_bounded_and_excludes_symlink_traversal(tmp_path: Path):
     assert "run-01/" not in rendered
     rendered_with_files = render_project_tree(root, depth=4, show_files=True)
     assert "log.txt" in rendered_with_files
-
-
-def test_platform_tree_audit_classifies_without_modifying_files(tmp_path: Path):
-    root = tmp_path / "PEx"
-    (root / "src" / "pex").mkdir(parents=True)
-    (root / "projects" / "building-a").mkdir(parents=True)
-    (root / "CFD" / "legacy-case").mkdir(parents=True)
-    (root / "research").mkdir()
-    (root / ".venv" / "bin").mkdir(parents=True)
-    (root / "README.md").write_text("root", encoding="utf-8")
-    source = root / "CFD" / "legacy-case" / "case.foam"
-    source.write_text("source", encoding="utf-8")
-
-    report = audit_platform_tree(root)
-    categories = {item["path"]: item["category"] for item in report["top_level"]}
-
-    assert categories["src"] == "platform"
-    assert categories["projects"] == "managed_projects"
-    assert categories["CFD"] == "legacy_discipline_stores"
-    assert categories["research"] == "research_resources"
-    assert categories[".venv"] == "local_environment_and_test_caches"
-    assert report["files"] == 2
-    assert report["directories"] >= 5
-    assert source.read_text(encoding="utf-8") == "source"
-    json_path, markdown_path = write_tree_audit(report, root / "reports" / "tree-audit")
-    assert json_path.is_file()
-    assert markdown_path.is_file()
-    stored = json.loads(json_path.read_text(encoding="utf-8"))
-    assert "Read-only inventory" in stored["policy"]
 
 
 def test_project_layout_paths_contain_common_project_registers():

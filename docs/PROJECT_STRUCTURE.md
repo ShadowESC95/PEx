@@ -1,6 +1,6 @@
 # PEx repository and engineering-project structure
 
-PEx is the engineering platform. An engineering project is a separate, named workspace underneath `projects/`. New engineering work should not be started in root-level discipline folders such as `CFD/`, `MECH/` or `THERM/`. Those folders currently contain preserved legacy source and research material and remain in place until their project ownership and path references have been audited.
+PEx is the engineering platform. An engineering project is a separate, named workspace underneath `projects/`. Keep engineering work inside its project rather than in discipline folders at the repository root.
 
 ## Repository root
 
@@ -15,15 +15,13 @@ PEx/
 ├── examples/                # small, read-only reference projects
 ├── templates/               # reusable blank project templates
 ├── projects/                # one directory per actual engineering project
-├── research/                # research work not yet assigned to a managed project
-├── archive/                 # retired code, migration snapshots and patch backups
 ├── reports/                 # platform-level reports only
 ├── logs/                    # platform-level logs only
 ├── pyproject.toml
 └── .venv/                   # local development environment (not project data)
 ```
 
-`research/` holds research work not yet assigned to a managed project. On 2026-12-13 the former top-level `diffusion/`, `THERM/`, `MECH/`, `PF/`, `foam/`, `experiment/`, `validation/`, `research_docs/` and `research_scripts/` stores were identified as one project (the physics-guided diffusion models paper code: its scripts import each other as siblings) and moved together, unchanged, to `research/physics-guided-diffusion/`. Run those scripts from that folder. The top-level `CFD/` directory remains as an empty legacy skeleton referenced by `projects/catalog.json`. When moving other stores, do not move them by folder name alone: first identify project boundaries, source/derived relationships, manifests, scripts, hard-coded paths and result ownership.
+`projects/`, `reports/`, `logs/`, `runs/` and `workspaces/` hold local data. They are listed in `.gitignore` and are not committed.
 
 ## Engineering project root
 
@@ -71,10 +69,8 @@ Discipline folders are created according to the selected project template. A gen
 
 Do not store raw simulation time directories in the top-level repository `runs/` folder for new projects. The owning project and discipline should contain their run data. The old root-level `runs/` remains for historical compatibility until migrated.
 
-## Safety and migration policy
+## Safety policy
 
 1. New projects use `pex project create` or the GUI New Project wizard; both create the same folder structure.
 2. Existing projects are not rearranged when opened. `pex project layout <project> --apply` adds missing folders only.
-3. `pex project audit-tree <PEx-root>` inventories the full repository and classifies top-level areas without modifying them.
-4. No bulk move is performed until a read-only audit identifies ownership and all manifests/path references have a migration plan.
-5. Migrations should be transactional: update paths/manifests, verify source hashes, preserve a rollback manifest, and keep source data read-only.
+3. `pex project review` writes its reports to `<project>/reports/design-review/` by default. Use `--report-dir <directory>` to write them outside the project, or `--no-write-report` to run the checks without writing files.

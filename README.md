@@ -120,7 +120,7 @@ The Data Centre v6 ventilation case is one reference template. It demonstrates h
 
 ## Project-first folder organisation
 
-PEx 0.4.1 creates new projects below `projects/<project-name>/` and groups their artefacts by discipline. See `docs/PROJECT_STRUCTURE.md` and `docs/PROJECT_LAYOUT_V2.md`. Release notes are in `docs/releases/`, PDF manuals in `docs/manuals/`, and the physics-guided diffusion research code in `research/physics-guided-diffusion/`. The `pex project audit-tree` command is the required first step before moving the existing mixed root-level research and engineering stores.
+PEx 0.4.1 creates new projects below `projects/<project-name>/` and groups their artefacts by discipline. See `docs/PROJECT_STRUCTURE.md` and `docs/PROJECT_LAYOUT_V2.md`. Release notes are in `docs/releases/` and PDF manuals in `docs/manuals/`.
 
 ## License
 

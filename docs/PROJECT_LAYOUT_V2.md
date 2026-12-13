@@ -83,16 +83,3 @@ The key separation is deliberate: shared project intent and inputs live once at 
 ```
 
 `layout` is a preview unless `--apply` is passed. Applying a layout is additive: it creates missing directories and updates `.pex-layout.json`; it does not move, rename, delete or overwrite project files.
-
-## Audit the current PEx repository before migration
-
-```bash
-.venv/bin/pex project audit-tree ~/Desktop/PEx \
-  --output ~/Desktop/PEx/reports/structure-audit
-```
-
-The audit inventories directories, files, symlinks and logical file sizes, and classifies top-level areas into platform code, managed projects, examples, archives, legacy discipline stores, research resources, runtime outputs and unclassified areas. It does not hash files, follow symlinks, move data or remove data.
-
-## Why existing root folders are not moved automatically
-
-The current root-level discipline stores include research scripts, datasets, simulation cases and project sources with relative and absolute references. Some are already registered as read-only source cases. Moving them by directory name would risk breaking manifests, scripts and source paths. The first release therefore creates a clean convention for new projects and provides an inventory tool for planning the legacy migration.

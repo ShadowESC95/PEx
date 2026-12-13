@@ -24,22 +24,14 @@ This is the first **desktop project-definition release**, not yet a full integra
 
 Existing PEx CLI workflows and solver runs remain available. The toolchain page invokes only the known read-only diagnostics in this release.
 
-## Install on the existing PEx checkout
+## Install and launch
 
-1. Download and extract this upgrade bundle.
-2. From the extracted bundle, run the installer against the existing repository:
-
-```bash
-python install_gui.py ~/Desktop/physics-guidance-main/PEx
-```
-
-The installer backs up an existing `src/pie/gui` folder before copying the new one. It installs PySide6 into the repository's `.venv` if found.
-
-3. Launch from the PEx repository root:
+From the repository root:
 
 ```bash
-cd ~/Desktop/physics-guidance-main/PEx
-.venv/bin/python -m pex.gui.app
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[ui,dev]"
+.venv/bin/pex-gui
 ```
 
 If PySide6 is not installed, install it with:
@@ -118,5 +110,3 @@ Data Centre v6 is listed under **Examples** and is an optional demonstration tem
 New Project asks for an initial discipline template. The selected template creates a project root containing shared `design/`, `shared/`, `studies/`, `verification/`, `validation/`, `reports/` and `archive/` folders, plus the chosen discipline areas such as `CAD/`, `BIM/`, `CFD/`, `THERM/`, `MECH/`, `ELEC/` and `MULTIPHYSICS/`. The same layout engine is used by `pex project create`, so projects created from the GUI and CLI have the same structure. The default engineering brief starts discipline-neutral: it does not assume fluid regions, heat-transfer physics or OpenFOAM.
 
 Use the **Open folder** button in the project header (or File → Open project folder) to inspect the active project in the system file manager. Existing workspaces are not rearranged when opened. To preview missing folders or add them safely, use `pex project layout <project>` and `pex project layout <project> --apply`. The latter is additive and never moves or deletes existing data.
-
-To inventory the PEx repository before any legacy migration, run `pex project audit-tree <PEx-root> --output <report-directory>`. This produces read-only JSON and Markdown reports; it does not modify the repository.
